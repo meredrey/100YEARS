@@ -267,6 +267,14 @@ textarea { resize: vertical; min-height: 74px; line-height: 1.5; }
 <div class="toast" id="toast"></div>
 
 <script>
+/* ============================================================
+   SHARED SHEET — the only two lines you may need to touch.
+   If you ever redeploy the Apps Script, paste the new /exec
+   link here and re-upload this file to GitHub.
+   ============================================================ */
+var SHEET_URL = "https://script.google.com/macros/s/AKfycbyEIGJtTy1ikMrOIKDD5Rj_K3e3yEQ3j5HOBX-1zp02jgmyaS-genmvk4yRGdM4GlggOw/exec";
+var SHEET_SECRET = "";   // put your secret word here to skip typing it on every device
+
 /* ---------------- storage ---------------- */
 var mem = {};
 var store = {
@@ -879,9 +887,11 @@ function toggleTrans(ref, oid) {
 
 /* ---------------- google sheets sync ---------------- */
 var SYNC = {
-  url: store.get("sync-url") || "",
-  token: store.get("sync-token") || "",
+  url: store.get("sync-off") === "1" ? "" : (store.get("sync-url") || SHEET_URL || ""),
+  token: store.get("sync-token") || SHEET_SECRET || "",
   rev: Number(store.get("sync-rev") || 0),
+  auto: store.get("sync-auto") !== "0",
+  dirty: false,
   status: "off", msg: "", pending: null, busy: false
 };
 function syncOn() { return !!SYNC.url; }
@@ -890,8 +900,9 @@ function setStatus(st, msg) {
   SYNC.status = st; SYNC.msg = msg || "";
   var p = document.getElementById("syncPill");
   if (!p) return;
-  p.className = "pill" + (st === "ok" ? " ok" : st === "busy" ? " busy" : st === "err" || st === "conflict" ? " err" : "");
-  p.textContent = !syncOn() ? "not synced" : msg || (st === "ok" ? "synced" : st);
+  var dirty = SYNC.dirty && !SYNC.auto;
+  p.className = "pill" + (dirty ? " busy" : st === "ok" ? " ok" : st === "busy" ? " busy" : st === "err" || st === "conflict" ? " err" : "");
+  p.textContent = !syncOn() ? "not synced" : dirty ? "not sent yet" : (msg || (st === "ok" ? (SYNC.auto ? "synced" : "manual") : st));
 }
 
 function syncPull(silent) {
@@ -903,7 +914,7 @@ function syncPull(silent) {
       if (!res.ok) throw new Error(res.error || "sheet said no");
       if (res.data && res.rev >= SYNC.rev) {
         if (res.rev > SYNC.rev || !silent) {
-          state = res.data; keepRev(res.rev);
+          state = res.data; keepRev(res.rev); SYNC.dirty = false;
           store.set(KEY, JSON.stringify(state)); render();
           if (!silent) toast("Loaded the shared plan");
         }
@@ -924,13 +935,15 @@ function syncPush(force) {
     .then(function (res) {
       if (res.conflict) { setStatus("conflict", "clash"); showConflict(res); return; }
       if (!res.ok) throw new Error(res.error || "sheet said no");
-      keepRev(res.rev); setStatus("ok", "synced");
+      keepRev(res.rev); SYNC.dirty = false; setStatus("ok", "synced");
     })
     .catch(function (e) { setStatus("err", "not saved"); });
 }
 
 function queuePush() {
   if (!syncOn()) return;
+  SYNC.dirty = true;
+  if (!SYNC.auto) { setStatus(SYNC.status === "err" ? "err" : "ok"); return; }
   clearTimeout(SYNC.pending);
   setStatus("busy", "saving");
   SYNC.pending = setTimeout(function () { syncPush(false); }, 1200);
@@ -958,23 +971,30 @@ function syncSettings() {
     '<p style="font-size:14px;color:#6E8B80;margin-top:-8px">Paste the Apps Script web app link. Same link and word on both phones and you are editing the same plan.</p>' +
     '<div class="field"><label>Web app URL</label><input id="syUrl" placeholder="https://script.google.com/macros/s/…/exec" value="' + esc(SYNC.url) + '"></div>' +
     '<div class="field"><label>Secret word</label><input id="syTok" value="' + esc(SYNC.token) + '"></div>' +
-    '<div class="hint">Version on this device: ' + SYNC.rev + (SYNC.msg ? " · " + esc(SYNC.msg) : "") + '</div>' +
+    '<label class="paidbox"><input type="checkbox" id="syAuto"' + (SYNC.auto ? " checked" : "") + '> Send every change on its own</label>' +
+    '<div class="hint">Off means nothing leaves this device until you press Send. The plan still loads when you open the page.</div>' +
+    '<div style="display:flex;gap:8px;margin:16px 0 4px">' +
+      '<button style="flex:1" onclick="manualPull()">↓ Get theirs</button>' +
+      '<button style="flex:1" onclick="manualPush()">↑ Send mine</button></div>' +
+    '<div class="hint">Version on this device: ' + SYNC.rev + (SYNC.dirty ? " · you have changes that are not sent" : "") + (SYNC.msg ? " · " + esc(SYNC.msg) : "") + '</div>' +
     '<div class="modal-actions">' +
       (syncOn() ? '<button class="left ghost" onclick="syncOff()">Disconnect</button>' : "") +
-      '<button onclick="closeModal()">Cancel</button>' +
-      '<button onclick="saveSync(false)">Save and load</button>' +
-      '<button class="primary" onclick="saveSync(true)">Save and push mine</button></div>');
+      '<button onclick="closeModal()">Close</button>' +
+      '<button class="primary" onclick="saveSync(false)">Save settings</button></div>');
 }
-function saveSync(push) {
+function readSyncFields() {
   SYNC.url = val("syUrl").trim(); SYNC.token = val("syTok").trim();
+  SYNC.auto = document.getElementById("syAuto").checked;
   store.set("sync-url", SYNC.url); store.set("sync-token", SYNC.token);
-  closeModal();
-  if (!syncOn()) { setStatus("off"); return; }
-  if (push) syncPush(true); else syncPull(false);
+  store.set("sync-auto", SYNC.auto ? "1" : "0");
+  store.set("sync-off", SYNC.url ? "0" : "1");
 }
+function saveSync() { readSyncFields(); closeModal(); if (syncOn()) syncPull(true); else setStatus("off"); }
+function manualPush() { readSyncFields(); closeModal(); syncPush(false); }
+function manualPull() { readSyncFields(); closeModal(); syncPull(false); }
 function syncOff() {
   SYNC.url = ""; SYNC.token = ""; keepRev(0);
-  store.set("sync-url", ""); store.set("sync-token", "");
+  store.set("sync-url", ""); store.set("sync-token", ""); store.set("sync-off", "1");
   closeModal(); setStatus("off"); toast("Disconnected — this device is on its own copy now");
 }
 
@@ -1010,11 +1030,13 @@ function resetAll() {
 
 render();
 setStatus(syncOn() ? "busy" : "off", syncOn() ? "loading" : "");
-if (syncOn()) syncPull(true);
-setInterval(function () {
-  if (syncOn() && SYNC.status !== "busy" && !veil.classList.contains("on")) syncPull(true);
-}, 30000);
-window.addEventListener("focus", function () { if (syncOn() && !veil.classList.contains("on")) syncPull(true); });
+if (syncOn() && !SYNC.dirty) syncPull(true);
+window.addEventListener("focus", function () {
+  if (syncOn() && SYNC.auto && !SYNC.dirty && !veil.classList.contains("on")) syncPull(true);
+});
+window.addEventListener("beforeunload", function (e) {
+  if (SYNC.dirty && !SYNC.auto) { e.preventDefault(); e.returnValue = ""; }
+});
 </script>
 </body>
 </html>
