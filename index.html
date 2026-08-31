@@ -11,31 +11,24 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body {
-  background: #EDF3F0;
-  color: #2E4A42;
+  background: #EDF3F0; color: #2E4A42;
   font-family: "Karla", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 16px; line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
+  font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3 { font-family: "Fraunces", Georgia, serif; font-weight: 400; margin: 0; letter-spacing: -0.015em; font-variation-settings: "SOFT" 40, "WONK" 1; }
 .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
-.wrap { max-width: 960px; margin: 0 auto; padding: 0 20px 90px; position: relative; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 20px 100px; position: relative; }
+.muted { color: #7C948B; }
 
-/* ---------- header ---------- */
-.top { padding: 44px 0 20px; position: relative; }
-.frond { position: absolute; top: -30px; right: -60px; width: 320px; opacity: 0.16; pointer-events: none; }
-.eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6E8B80; margin-bottom: 14px; }
-.top h1 { font-size: 46px; line-height: 1.05; }
+/* header */
+.top { padding: 40px 0 18px; position: relative; }
+.frond { position: absolute; top: -34px; right: -70px; width: 300px; opacity: 0.13; pointer-events: none; }
+.eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #7C948B; margin-bottom: 12px; }
+.top h1 { font-size: 42px; line-height: 1.05; }
 .top h1 em { font-style: italic; color: #3F8F84; }
-.top-meta { margin-top: 12px; color: #6E8B80; font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
-.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-.pill { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 0.05em; padding: 3px 11px; border-radius: 999px; background: #E4EFEA; color: #6E8B80; cursor: pointer; }
-.pill.ok { background: #E2EFE7; color: #3F7A5F; }
-.pill.busy { background: #E8F0F5; color: #4C7A96; }
-.pill.err { background: #FBEDF1; color: #A96B80; }
-.code { font-family: "IBM Plex Mono", monospace; font-size: 12px; background: #F2F7F4; border: 1px solid #DCE9E3; border-radius: 10px; padding: 10px 12px; word-break: break-all; }
+.top-meta { margin-top: 11px; font-size: 13.5px; color: #7C948B; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
 
-/* ---------- buttons ---------- */
+/* buttons */
 button {
   font-family: "Karla", sans-serif; font-size: 14px; cursor: pointer;
   border-radius: 999px; border: 1px solid #D6E3DD; background: #FFFFFF; color: #2E4A42;
@@ -45,160 +38,163 @@ button:hover { background: #DFEDE7; border-color: #BFD6CD; }
 button:focus-visible { outline: 2px solid #3F8F84; outline-offset: 2px; }
 button.primary { background: #3F8F84; border-color: #3F8F84; color: #FFFFFF; }
 button.primary:hover { background: #2E4A42; border-color: #2E4A42; }
-button.ghost { border-color: transparent; background: transparent; color: #6E8B80; padding: 5px 9px; }
+button.ghost { border-color: transparent; background: transparent; color: #7C948B; padding: 5px 9px; }
 button.ghost:hover { background: #DFEDE7; color: #2E4A42; }
 button.tiny { font-size: 12.5px; padding: 4px 10px; }
+button.on { background: #3F8F84; border-color: #3F8F84; color: #FFFFFF; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; align-items: center; }
+.pill { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: 0.05em; padding: 4px 11px; border-radius: 999px; background: #E4EFEA; color: #7C948B; cursor: pointer; border: 0; }
+.pill.ok { background: #E2EFE7; color: #3F7A5F; }
+.pill.busy { background: #E8F0F5; color: #4C7A96; }
+.pill.err { background: #FBEDF1; color: #A96B80; }
 
-/* ---------- budget ---------- */
-.budget { background: #FFFFFF; border: 1px solid #DCE9E3; border-radius: 20px; padding: 26px 26px 22px; }
-.budget-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; }
-.budget-total { font-family: "Fraunces", serif; font-size: 48px; line-height: 1; font-variant-numeric: tabular-nums; }
-.budget-label { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: 0.17em; text-transform: uppercase; color: #6E8B80; margin-bottom: 7px; }
-.budget-range { display: flex; gap: 26px; }
-.budget-range div { text-align: right; }
-.budget-range strong { display: block; font-family: "IBM Plex Mono", monospace; font-size: 17px; font-weight: 500; }
-.bar { display: flex; height: 13px; border-radius: 999px; overflow: hidden; margin-top: 22px; background: #E4EFEA; }
+/* hero */
+.hero { background: #FFFFFF; border: 1px solid #DCE9E3; border-radius: 20px; padding: 24px; }
+.hero-total { font-family: "Fraunces", serif; font-size: 44px; line-height: 1; font-variant-numeric: tabular-nums; }
+.hero-cap { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: 0.17em; text-transform: uppercase; color: #7C948B; margin-bottom: 8px; }
+.pbar { height: 8px; border-radius: 999px; background: #E4EFEA; overflow: hidden; margin-top: 18px; }
+.pbar i { display: block; height: 100%; background: #3F8F84; }
+.hero-line { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin-top: 11px; font-size: 13.5px; color: #7C948B; }
+.hero-line b { font-family: "IBM Plex Mono", monospace; font-weight: 400; color: #2E4A42; }
+.hero-more { margin-top: 16px; padding-top: 16px; border-top: 1px solid #E4EFEA; display: none; }
+.hero-more.on { display: block; }
+.bar { display: flex; height: 11px; border-radius: 999px; overflow: hidden; background: #E4EFEA; }
 .bar i { display: block; height: 100%; }
-.legend { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 13px; font-size: 13px; color: #6E8B80; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 11px; font-size: 13px; color: #7C948B; }
 .legend span { display: inline-flex; align-items: center; gap: 7px; }
 .dot { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
-.fixed-edit { margin-top: 16px; padding-top: 15px; border-top: 1px solid #E4EFEA; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; font-size: 13.5px; color: #6E8B80; }
-.fixed-edit label { display: inline-flex; align-items: center; gap: 8px; }
+.fixed-edit { margin-top: 15px; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; font-size: 13.5px; color: #7C948B; }
 .fixed-edit input { width: 96px; }
-.flag { display: inline-flex; align-items: center; gap: 7px; background: #FBEDF1; color: #A96B80; border-radius: 999px; padding: 3px 12px; font-size: 12.5px; }
-.paid-wrap { margin-top: 16px; padding-top: 16px; border-top: 1px solid #E4EFEA; }
-.pbar { height: 10px; border-radius: 999px; background: #E4EFEA; overflow: hidden; }
-.pbar i { display: block; height: 100%; background: #3F8F84; }
-.paid-nums { display: flex; justify-content: space-between; gap: 16px; margin-top: 10px; font-size: 13.5px; color: #6E8B80; flex-wrap: wrap; }
-.paid-nums b { font-family: "IBM Plex Mono", monospace; font-weight: 400; color: #2E4A42; }
-.paid-badge { font-size: 11px; padding: 2px 9px; border-radius: 999px; background: #E2EFE7; color: #3F7A5F; font-family: "IBM Plex Mono", monospace; letter-spacing: 0.04em; }
-.owe-badge { font-size: 11px; padding: 2px 9px; border-radius: 999px; background: #F4EFE4; color: #937B4E; font-family: "IBM Plex Mono", monospace; letter-spacing: 0.04em; }
+.todo { margin: 14px 2px 0; font-size: 13.5px; color: #9A7F6B; }
 
-/* ---------- inputs ---------- */
+/* the route */
+.route-list { margin-top: 30px; }
+
+/* leg strip */
+.leg { display: flex; align-items: center; gap: 11px; padding: 9px 2px 9px 0; cursor: pointer; color: #7C948B; font-size: 13px; }
+.leg:hover { color: #2E4A42; }
+.leg .icons { display: inline-flex; gap: 5px; padding-left: 5px; }
+.leg .icons svg { width: 15px; height: 15px; fill: #8FAFA4; }
+.leg .lt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.leg .lp { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; }
+.leg-open { padding: 2px 0 12px 16px; }
+.trow { display: flex; gap: 11px; align-items: flex-start; padding: 9px 0; border-top: 1px solid #E4EFEA; }
+.trow.minor { opacity: 0.68; }
+.trow .ti { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 2px; }
+.trow .ti svg { width: 18px; height: 18px; fill: #6E9B9B; }
+.trow .tm { flex: 1; min-width: 0; }
+.trow .tt { font-size: 14px; }
+.trow .tt .code { font-family: "IBM Plex Mono", monospace; color: #3F8F84; margin-right: 6px; }
+.trow .ts { font-size: 12.5px; color: #7C948B; margin-top: 1px; }
+.trow .tp { font-family: "IBM Plex Mono", monospace; font-size: 13.5px; white-space: nowrap; }
+
+/* collapsed stop */
+.row { display: flex; align-items: center; gap: 13px; padding: 15px 4px; border-radius: 14px; cursor: pointer; }
+.row:hover { background: #E6EFEA; }
+.row .node { width: 11px; height: 11px; border-radius: 50%; background: #3F8F84; flex: 0 0 auto; }
+.row .node.hollow { background: #EDF3F0; border: 2px solid #C0D6CD; }
+.row .rm { flex: 1; min-width: 0; }
+.row .rc { font-family: "Fraunces", serif; font-size: 19px; line-height: 1.2; }
+.row .rs { font-size: 12.5px; color: #7C948B; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .rp { font-family: "IBM Plex Mono", monospace; font-size: 13.5px; text-align: right; white-space: nowrap; }
+.row .rp .sub { display: block; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #7C948B; }
+
+/* expanded card */
+.card { background: #FFFFFF; border: 1px solid #DCE9E3; border-radius: 18px; padding: 20px 22px; margin: 6px 0 10px; }
+.card-head { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; }
+.card-head h2 { font-size: 25px; line-height: 1.15; }
+.card-head h2 small { display: block; font-family: "Karla", sans-serif; font-size: 12.5px; color: #7C948B; margin-top: 3px; font-variation-settings: normal; letter-spacing: 0; }
+.when { text-align: right; white-space: nowrap; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: #7C948B; }
+.card-note { margin-top: 10px; font-size: 14px; color: #7C948B; }
+
+/* stay block */
+.stay { margin-top: 16px; }
+.stay + .stay { border-top: 1px solid #E4EFEA; padding-top: 16px; }
+.stay-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.stay-name { font-family: "Fraunces", serif; font-size: 18px; }
+.stay-where { font-size: 12.5px; color: #7C948B; }
+.stay-price { font-family: "IBM Plex Mono", monospace; font-size: 16px; white-space: nowrap; }
+.chip { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; padding: 2px 8px; border-radius: 999px; letter-spacing: 0.04em; }
+.chip.paid { background: #E2EFE7; color: #3F7A5F; }
+.chip.owe { background: #F5F0E4; color: #937B4E; }
+.chip.up { background: #FBEDF1; color: #A96B80; }
+.chip.best { background: #E2EFE7; color: #3F7A5F; }
+a.link { font-size: 12.5px; color: #3F8F84; text-decoration: none; }
+a.link:hover { text-decoration: underline; }
+.photos { display: flex; gap: 6px; margin: 11px 0 2px; overflow-x: auto; }
+.photos img { height: 76px; width: 106px; object-fit: cover; border-radius: 10px; cursor: zoom-in; flex: 0 0 auto; }
+.pc { list-style: none; padding: 0; margin: 11px 0 0; font-size: 13.5px; }
+.pc li { display: flex; gap: 8px; margin-bottom: 4px; line-height: 1.45; }
+.pc li i { font-style: normal; font-family: "IBM Plex Mono", monospace; flex: 0 0 auto; }
+.pc li.plus i { color: #5E9E7A; }
+.pc li.minus i { color: #C58FA0; }
+.small-note { margin-top: 9px; font-size: 13px; color: #7C948B; }
+.conf { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: #97ADA4; margin-top: 7px; word-break: break-all; }
+.acts { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
+
+/* fork */
+.fork { border: 1px solid #3F8F84; border-radius: 18px; background: #FFFFFF; padding: 20px 22px; margin: 6px 0 12px; }
+.fork-head { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+.fork-tag { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #3F8F84; }
+.fork-head h2 { font-size: 25px; }
+.paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 18px; }
+.path { border: 1px solid #DCE9E3; border-radius: 15px; padding: 15px; background: #FAFDFB; display: flex; flex-direction: column; }
+.path.chosen { border-color: #3F8F84; background: #FFFFFF; box-shadow: 0 0 0 1px #3F8F84; }
+.path.out { opacity: 0.5; }
+.path-name { font-family: "Fraunces", serif; font-size: 20px; line-height: 1.15; }
+.path-blurb { font-size: 13px; color: #7C948B; margin-top: 3px; }
+.path-total { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 11px; }
+.path-total b { font-family: "IBM Plex Mono", monospace; font-size: 21px; font-weight: 400; }
+.path-split { font-size: 12px; color: #7C948B; margin-top: 2px; }
+.path-moves { margin-top: 12px; border-top: 1px solid #E4EFEA; padding-top: 4px; }
+.path .acts { margin-top: auto; padding-top: 14px; }
+.decision { margin-top: 16px; background: #E9F2ED; border-radius: 13px; padding: 12px 15px; font-size: 14px; }
+.decision .lab { font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: #3F7A5F; display: block; margin-bottom: 3px; }
+.covered { font-size: 12.5px; color: #7C948B; padding: 9px 2px; font-style: italic; }
+
+/* inputs / modal */
 input, select, textarea {
   font-family: "Karla", sans-serif; font-size: 14px; color: #2E4A42;
   background: #FFFFFF; border: 1px solid #D6E3DD; border-radius: 10px; padding: 8px 10px; width: 100%;
 }
 input:focus, select:focus, textarea:focus { outline: none; border-color: #3F8F84; }
-textarea { resize: vertical; min-height: 74px; line-height: 1.5; }
+textarea { resize: vertical; min-height: 72px; line-height: 1.5; }
 .field { margin-bottom: 14px; }
-.field > label { display: block; font-size: 12.5px; color: #6E8B80; margin-bottom: 5px; }
+.field > label { display: block; font-size: 12.5px; color: #7C948B; margin-bottom: 5px; }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-
-/* ---------- route ---------- */
-.route { margin-top: 36px; }
-.leg { display: flex; gap: 20px; }
-.rail { width: 34px; flex: 0 0 34px; display: flex; flex-direction: column; align-items: center; }
-.rail .line { width: 0; flex: 1; border-left: 2px dashed #C6DBD3; min-height: 14px; }
-.rail .line.solid { border-left: 2px solid #C6DBD3; }
-.rail .node { width: 15px; height: 15px; border-radius: 50%; border: 2px solid #3F8F84; background: #EDF3F0; margin: 5px 0; flex: 0 0 auto; }
-.rail .node.done { background: #3F8F84; }
-.rail .badge { width: 34px; height: 34px; border-radius: 50%; background: #FFFFFF; border: 1px solid #DCE9E3; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; margin: 6px 0; }
-.rail .badge svg { width: 17px; height: 17px; fill: #3F8F84; }
-
-/* transport */
-.transport { flex: 1; padding: 16px 0; min-width: 0; }
-.t-label { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: 0.11em; text-transform: uppercase; color: #6E8B80; }
-.transport-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.t-list { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
-.t-opt { background: #FFFFFF; border: 1px solid #DCE9E3; border-radius: 14px; padding: 11px 14px; display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
-.t-opt.chosen { border-color: #3F8F84; background: #F4FAF7; }
-.t-opt.out { opacity: 0.5; }
-.t-main { flex: 1; min-width: 180px; }
-.t-icon { flex: 0 0 auto; width: 20px; height: 20px; margin-top: 2px; }
-.t-icon svg { width: 20px; height: 20px; fill: #3F8F84; }
+.checkbox { display: flex; align-items: center; gap: 9px; background: #F4FAF7; border: 1px solid #DCE9E3; border-radius: 12px; padding: 10px 13px; margin-bottom: 14px; font-size: 14px; cursor: pointer; }
+.checkbox input { width: 18px; height: 18px; }
 .iconpick { display: flex; flex-wrap: wrap; gap: 6px; }
 .iconpick button { width: 42px; height: 42px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
 .iconpick button svg { width: 20px; height: 20px; fill: #3F8F84; }
-.iconpick button.on { border-color: #3F8F84; background: #E9F2ED; }
-.paidbox { display: flex; align-items: center; gap: 9px; background: #F4FAF7; border: 1px solid #DCE9E3; border-radius: 12px; padding: 10px 13px; margin-bottom: 14px; font-size: 14px; }
-.paidbox input { width: 18px; height: 18px; }
-.t-title { font-size: 14.5px; font-weight: 500; }
-.t-title .code { font-family: "IBM Plex Mono", monospace; color: #3F8F84; margin-right: 7px; }
-.t-sub { font-size: 12.5px; color: #6E8B80; margin-top: 2px; }
-.t-side { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.t-price { font-family: "IBM Plex Mono", monospace; font-size: 14.5px; }
-.t-opt a { color: #3F8F84; text-decoration: none; font-size: 13px; }
-.t-opt a:hover { text-decoration: underline; }
-
-/* stop */
-.stop { flex: 1; min-width: 0; background: #FFFFFF; border: 1px solid #DCE9E3; border-radius: 20px; padding: 22px 24px 24px; margin: 2px 0; }
-.stop-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-.stop-head h2 { font-size: 28px; line-height: 1.15; }
-.stop-head h2 small { font-family: "Karla", sans-serif; font-size: 13px; color: #6E8B80; display: block; letter-spacing: 0; margin-top: 3px; font-variation-settings: normal; }
-.stop-when { text-align: right; white-space: nowrap; }
-.stop-when .d { font-family: "IBM Plex Mono", monospace; font-size: 13px; }
-.stop-when .n { font-size: 12px; color: #6E8B80; }
-.stop-note { margin-top: 11px; font-size: 14px; color: #6E8B80; }
-.stop-cost { margin-top: 13px; font-size: 13px; color: #6E8B80; display: flex; flex-wrap: wrap; gap: 6px 15px; align-items: center; }
-.stop-cost .val { font-family: "IBM Plex Mono", monospace; color: #2E4A42; }
-.tag { font-size: 11.5px; padding: 2px 10px; border-radius: 999px; background: #FBEDF1; color: #A96B80; }
-.tag.ok { background: #E2EFE7; color: #3F7A5F; }
-
-/* hotels */
-.hotels { display: grid; grid-template-columns: repeat(auto-fit, minmax(258px, 1fr)); gap: 14px; margin-top: 20px; }
-.hotel { border: 1px solid #DCE9E3; border-radius: 16px; padding: 15px; background: #FAFDFB; display: flex; flex-direction: column; }
-.hotel.chosen { border-color: #3F8F84; background: #FFFFFF; box-shadow: 0 0 0 1px #3F8F84; }
-.hotel.out { opacity: 0.55; }
-.hotel h3 { font-size: 18.5px; line-height: 1.25; }
-.hotel .where { font-size: 12.5px; color: #6E8B80; margin-top: 2px; }
-.hotel .link { font-size: 12.5px; color: #3F8F84; text-decoration: none; word-break: break-all; display: inline-block; margin-top: 5px; }
-.hotel .link:hover { text-decoration: underline; }
-.photos { display: flex; gap: 6px; margin: 12px 0 2px; overflow-x: auto; padding-bottom: 2px; }
-.photos img { height: 80px; width: 112px; object-fit: cover; border-radius: 10px; cursor: zoom-in; flex: 0 0 auto; }
-.price-line { margin-top: 12px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.price-line .big { font-family: "IBM Plex Mono", monospace; font-size: 20px; }
-.price-line .per { font-size: 12px; color: #6E8B80; }
-.delta { font-family: "IBM Plex Mono", monospace; font-size: 12px; padding: 2px 9px; border-radius: 999px; }
-.delta.up { background: #FBEDF1; color: #A96B80; }
-.delta.base { background: #E2EFE7; color: #3F7A5F; }
-.pc { list-style: none; padding: 0; margin: 13px 0 0; font-size: 13.5px; }
-.pc li { display: flex; gap: 8px; margin-bottom: 5px; line-height: 1.45; }
-.pc li i { font-style: normal; font-family: "IBM Plex Mono", monospace; flex: 0 0 auto; }
-.pc li.plus i { color: #5E9E7A; }
-.pc li.minus i { color: #C58FA0; }
-.hotel-note { margin-top: 11px; font-size: 13px; color: #6E8B80; }
-.conf { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: #6E8B80; margin-top: 9px; word-break: break-all; }
-.hotel-actions { display: flex; gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #E4EFEA; flex-wrap: wrap; align-items: center; }
-.spacer { flex: 1; }
-
-.decision { margin-top: 18px; background: #E9F2ED; border-radius: 14px; padding: 13px 16px; font-size: 14px; }
-.decision .lab { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: 0.15em; text-transform: uppercase; color: #3F7A5F; display: block; margin-bottom: 3px; }
-.empty { font-size: 14px; color: #6E8B80; padding: 15px; border: 1px dashed #C6DBD3; border-radius: 14px; margin-top: 18px; text-align: center; }
-
-/* modal */
+.iconpick button.on svg { fill: #FFFFFF; }
 .veil { position: fixed; inset: 0; background: rgba(46, 74, 66, 0.45); display: none; align-items: flex-start; justify-content: center; padding: 24px 16px; overflow-y: auto; z-index: 50; }
 .veil.on { display: flex; }
-.modal { background: #FFFFFF; border-radius: 20px; padding: 26px; width: 100%; max-width: 540px; margin: auto; }
-.modal h3 { font-size: 23px; margin-bottom: 18px; }
-.modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 22px; flex-wrap: wrap; }
+.modal { background: #FFFFFF; border-radius: 20px; padding: 25px; width: 100%; max-width: 530px; margin: auto; }
+.modal h3 { font-size: 22px; margin-bottom: 16px; }
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; flex-wrap: wrap; }
 .modal-actions .left { margin-right: auto; }
-.hint { font-size: 12px; color: #6E8B80; margin-top: 5px; }
+.hint { font-size: 12px; color: #7C948B; margin-top: 5px; }
 .thumbs { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
 .thumb { position: relative; }
-.thumb img { height: 58px; width: 82px; object-fit: cover; border-radius: 8px; display: block; }
+.thumb img { height: 56px; width: 80px; object-fit: cover; border-radius: 8px; display: block; }
 .thumb button { position: absolute; top: -6px; right: -6px; padding: 0; width: 20px; height: 20px; line-height: 18px; font-size: 13px; background: #FFFFFF; }
 .lightbox { position: fixed; inset: 0; background: rgba(46, 74, 66, 0.9); display: none; align-items: center; justify-content: center; z-index: 60; padding: 24px; }
 .lightbox.on { display: flex; }
 .lightbox img { max-width: 100%; max-height: 100%; border-radius: 12px; }
 .toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); background: #2E4A42; color: #FFFFFF; padding: 10px 18px; border-radius: 999px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 70; }
 .toast.on { opacity: 1; }
-.foot { margin-top: 44px; text-align: center; font-size: 12.5px; color: #6E8B80; }
+.foot { margin-top: 40px; text-align: center; font-size: 12.5px; color: #97ADA4; }
 
 @media (max-width: 640px) {
   .frond { display: none; }
-  .top h1 { font-size: 32px; }
-  .budget { padding: 20px; }
-  .budget-total { font-size: 38px; }
-  .budget-top { flex-direction: column; align-items: flex-start; }
-  .budget-range div { text-align: left; }
-  .stop { padding: 17px; }
-  .stop-head { flex-direction: column; }
-  .stop-when { text-align: left; }
+  .top h1 { font-size: 31px; }
+  .hero { padding: 19px; }
+  .hero-total { font-size: 36px; }
+  .card, .fork { padding: 17px; }
+  .card-head { flex-direction: column; }
+  .when { text-align: left; }
   .row2 { grid-template-columns: 1fr; }
-  .leg { gap: 12px; }
-  .rail { width: 28px; flex: 0 0 28px; }
-  .rail .badge { width: 28px; height: 28px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -219,47 +215,39 @@ textarea { resize: vertical; min-height: 74px; line-height: 1.5; }
     <h1 id="title"></h1>
     <div class="top-meta">
       <span id="dates" class="mono"></span>
-      <button class="ghost tiny" onclick="editTrip()">edit</button>
-      <span class="pill" id="syncPill" onclick="syncSettings()">not synced</span>
-    </div>
-    <div class="toolbar">
-      <button class="primary" onclick="addStop()">+ Add a stop</button>
-      <button onclick="exportData()">Download data</button>
-      <button onclick="importData()">Load data</button>
-      <button onclick="syncSettings()">Sync</button>
-      <button class="ghost" onclick="resetAll()">Reset</button>
+      <button class="pill" id="syncPill" onclick="syncSettings()">not synced</button>
     </div>
   </header>
 
-  <section class="budget">
-    <div class="budget-top">
-      <div>
-        <div class="budget-label">Where we land — everything in</div>
-        <div class="budget-total" id="tot"></div>
-      </div>
-      <div class="budget-range">
-        <div><div class="budget-label">Cheapest way</div><strong id="tmin"></strong></div>
-        <div><div class="budget-label">Priciest way</div><strong id="tmax"></strong></div>
-      </div>
+  <section class="hero">
+    <div class="hero-cap">The whole thing</div>
+    <div class="hero-total" id="tot"></div>
+    <div class="pbar"><i id="pbarFill" style="width:0%"></i></div>
+    <div class="hero-line">
+      <span>Paid <b id="paidVal"></b></span>
+      <span>Still to pay <b id="leftVal"></b></span>
+      <button class="ghost tiny" onclick="UI.details=!UI.details;render()">breakdown</button>
     </div>
-    <div class="bar" id="bar"></div>
-    <div class="legend" id="legend"></div>
-    <div class="paid-wrap">
-      <div class="pbar"><i id="pbarFill" style="width:0%"></i></div>
-      <div class="paid-nums">
-        <span>Already paid <b id="paidVal"></b></span>
-        <span>Still to pay <b id="leftVal"></b></span>
+    <div class="hero-more" id="heroMore">
+      <div class="bar" id="bar"></div>
+      <div class="legend" id="legend"></div>
+      <div class="fixed-edit">
+        <label>Food <input class="mono" id="foodIn" type="number" min="0" step="100" onchange="setFixed()"> zł</label>
+        <label>Activities <input class="mono" id="attrIn" type="number" min="0" step="100" onchange="setFixed()"> zł</label>
+        <span id="range"></span>
       </div>
-    </div>
-    <div class="fixed-edit">
-      <label>Food <input class="mono" id="foodIn" type="number" min="0" step="100" onchange="setFixed()"> zł</label>
-      <label>Activities <input class="mono" id="attrIn" type="number" min="0" step="100" onchange="setFixed()"> zł</label>
-      <span id="flags"></span>
     </div>
   </section>
+  <div class="todo" id="todo"></div>
 
-  <main class="route" id="route"></main>
-  <div class="foot">Private page — the Eddles family. Changes are saved in this browser.</div>
+  <div class="toolbar">
+    <button id="editBtn" onclick="UI.editing=!UI.editing;render()">Edit</button>
+    <button class="ghost" onclick="UI.more=!UI.more;render()">More</button>
+    <span id="moreBar"></span>
+  </div>
+
+  <main class="route-list" id="route"></main>
+  <div class="foot">Mata &amp; Andy · 22 Dec 2026 – 18 Jan 2027</div>
 </div>
 
 <div class="veil" id="veil"><div class="modal" id="modal"></div></div>
@@ -269,11 +257,9 @@ textarea { resize: vertical; min-height: 74px; line-height: 1.5; }
 <script>
 /* ============================================================
    SHARED SHEET — the only two lines you may need to touch.
-   If you ever redeploy the Apps Script, paste the new /exec
-   link here and re-upload this file to GitHub.
    ============================================================ */
 var SHEET_URL = "https://script.google.com/macros/s/AKfycbyEIGJtTy1ikMrOIKDD5Rj_K3e3yEQ3j5HOBX-1zp02jgmyaS-genmvk4yRGdM4GlggOw/exec";
-var SHEET_SECRET = "";   // put your secret word here to skip typing it on every device
+var SHEET_SECRET = "";
 
 /* ---------------- storage ---------------- */
 var mem = {};
@@ -281,13 +267,14 @@ var store = {
   get: function (k) { try { return localStorage.getItem(k); } catch (e) { return mem[k] || null; } },
   set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { mem[k] = v; } }
 };
-var KEY = "eddles-100-years-v4";
+var KEY = "eddles-100-years-v5";
 function uid() { return Math.random().toString(36).slice(2, 9); }
 
-/* ---------------- the real plan ---------------- */
+/* ---------------- the plan ---------------- */
 function seed() {
-  function T(o) { o.id = uid(); if (!o.status) o.status = "option"; if (!o.price) o.price = 0; if (!o.paid) o.paid = false; if (!o.icon) o.icon = o.mode; return o; }
-  function H(o) { o.id = uid(); if (!o.status) o.status = "option"; if (!o.priceMode) o.priceMode = "total"; if (!o.paid) o.paid = false; o.pros = o.pros || []; o.cons = o.cons || []; o.photos = o.photos || []; return o; }
+  function T(o) { o.id = uid(); if (!o.status) o.status = "chosen"; if (!o.price) o.price = 0; if (!o.paid) o.paid = false; if (!o.icon) o.icon = o.mode; if (!o.minor) o.minor = false; return o; }
+  function H(o) { o.id = uid(); if (!o.status) o.status = "chosen"; if (!o.priceMode) o.priceMode = "total"; if (!o.paid) o.paid = false; o.pros = o.pros || []; o.cons = o.cons || []; o.photos = o.photos || []; return o; }
+  function R(o) { o.id = uid(); if (!o.status) o.status = "option"; return o; }
   function S(o) { o.id = uid(); o.note = o.note || ""; o.decision = o.decision || ""; return o; }
 
   return {
@@ -296,122 +283,122 @@ function seed() {
     stops: [
       S({ city: "Abu Dhabi", area: "Al Wahda", country: "United Arab Emirates", from: "2026-12-22", to: "2026-12-24",
         transport: { label: "Warsaw → Abu Dhabi", options: [
-          T({ mode: "Flight", code: "EY 160", name: "WAW → AUH · Boeing 787-9 · nonstop", when: "Tue 22 Dec, 10:15 CET → 19:00 GMT+4 · 5h 45m", conf: "8GKD4O", price: 16332.66, paid: true,
-            note: "The whole Etihad return for all four of us, charged 14 July: 2 × 4 389,71 + 2 × 3 700,71, plus 2 × 75,91 in extras. The other three Etihad legs are inside this.", status: "chosen" }),
-          T({ mode: "Taxi", name: "AUH airport → Grand Millennium Al Wahda", when: "22 Dec, evening · about 20 minutes into town", note: "Grab one at arrivals — nothing to book.", status: "chosen" })
+          T({ mode: "Flight", code: "EY 160", name: "WAW → AUH · nonstop", when: "Tue 22 Dec, 10:15 CET → 19:00 · 5h 45m", conf: "8GKD4O", price: 16332.66, paid: true,
+            note: "The whole Etihad return for all four of us, charged 14 July. The other three Etihad legs are inside this." }),
+          T({ mode: "Taxi", name: "AUH airport → the hotel", when: "about 20 minutes", minor: true })
         ] },
-        hotels: [
-          H({ name: "Grand Millennium Al Wahda", where: "Haza Bin Zayed Street, Al Wahda complex", price: 0, conf: "gq-ail5tcwk5raw07x",
-            note: "Standard room. Check in 14:00, check out 12:00. Non-refundable — booked 14/07/2026, so probably already paid. Add the amount here.", status: "chosen" })
-        ] }),
+        hotels: [ H({ name: "Grand Millennium Al Wahda", where: "Haza Bin Zayed Street", price: 0, conf: "gq-ail5tcwk5raw07x",
+          note: "Standard room. Non-refundable, booked 14/07 — so probably already paid. Add the amount." }) ] }),
 
       S({ city: "Langkawi", area: "Tanjung Rhu", country: "Malaysia", from: "2026-12-25", to: "2026-12-28",
         transport: { label: "Abu Dhabi → Langkawi", options: [
-          T({ mode: "Taxi", name: "Grand Millennium → AUH airport", when: "24 Dec, evening · leave around 18:00 for a 21:00 flight", status: "chosen" }),
-          T({ mode: "Flight", code: "EY 488", name: "AUH → KUL · Boeing 787-9 · nonstop", when: "Thu 24 Dec, 21:00 GMT+4 → 25 Dec 08:05 GMT+8 · 7h 05m · Terminal A", conf: "8GKD4O", note: "Paid inside the Etihad ticket on the first leg.", paid: true, status: "chosen" }),
-          T({ mode: "Flight", code: "MH 1438", name: "KUL → LGK · after a 3h 40m layover", when: "Fri 25 Dec, 11:45 → 12:55 · 1h 10m · economy", conf: "FC367C", price: 1345.73, note: "Booked but not paid yet.", status: "chosen" }),
-          T({ mode: "Taxi", name: "LGK airport → Tanjung Rhu", when: "25 Dec, early afternoon · about 40 minutes to the north tip", note: "Fixed-price coupon desk at the airport.", status: "chosen" })
+          T({ mode: "Taxi", name: "Hotel → AUH airport", when: "24 Dec, evening", minor: true }),
+          T({ mode: "Flight", code: "EY 488", name: "AUH → KUL", when: "24 Dec, 21:00 → 25 Dec 08:05 · 7h 05m", conf: "8GKD4O", paid: true, note: "Inside the Etihad ticket." }),
+          T({ mode: "Flight", code: "MH 1438", name: "KUL → LGK", when: "25 Dec, 11:45 → 12:55 · after a 3h 40m layover", conf: "FC367C", price: 1345.73, note: "Booked, not paid yet." }),
+          T({ mode: "Taxi", name: "LGK airport → Tanjung Rhu", when: "about 40 minutes north", minor: true })
         ] },
-        hotels: [
-          H({ name: "Red Coral Cottage", where: "Tanjung Rhu", price: 690, note: "25–28 Dec. Free cancellation. Christmas here.", status: "chosen" })
-        ] }),
+        hotels: [ H({ name: "Red Coral Cottage", where: "Tanjung Rhu", price: 690, note: "Christmas here. Free cancellation." }) ] }),
 
-      S({ city: "Langkawi or Ko Tarutao", area: "the three nights we are still arguing about", country: "Malaysia / Thailand", from: "2026-12-28", to: "2026-12-31",
-        note: "Either we sit tight at Red Coral for three more nights, or we cross into Thailand early and spend them on a national park island. Koh Lipe on 31 Dec is unaffected either way.",
-        transport: { label: "28 Dec — stay put or cross the border", options: [
-          T({ mode: "Other", icon: "Walk", name: "Nothing to move — we are already there", when: "Goes with keeping Red Coral", price: 0 }),
-          T({ mode: "Ferry", icon: "Speedboat", name: "Telaga Harbour → Koh Lipe → Ko Tarutao", when: "28 Dec · taxi to Telaga (40 min), international ferry, then about 1h by boat", price: 265,
-            note: "Estimate: 600 THB per person for the Koh Lipe → Tarutao boat, plus the taxi across Langkawi. Goes with the Tarutao option." })
-        ] },
-        hotels: [
-          H({ name: "Red Coral Cottage — stay on", where: "Tanjung Rhu, Langkawi", price: 1221,
-            pros: ["Already booked, nothing to organise", "Six settled nights in one bed — no repacking with the girls", "Free cancellation, so no risk either way"],
-            cons: ["We will have seen Tanjung Rhu properly by day three", "A national park island sits an hour away and we skip it"],
-            note: "2 rooms, 28–31 Dec. Free cancellation." }),
-          H({ name: "Ko Tarutao — national park bungalows", where: "Ao Pante Malacca, Tarutao National Marine Park", price: 1090,
-            pros: ["Jungle island in a marine park — trails, caves, an old prison camp, almost nobody there", "The park is open November to May, so late December is in season", "Boats run from Koh Lipe, which is exactly where we sleep on New Year's Eve"],
-            cons: ["About 400 zł more than staying put once the boats are counted", "Park bungalows and tents only — two restaurants on the whole island", "Cannot be booked online: you call the park office, +66 74 783 597"],
-            note: "Rough estimate, nothing booked: 2 aircon bungalows at ~1 500 THB × 3 nights ≈ 1 000 zł, plus 200 THB per person park fee ≈ 90 zł. Fan bungalows are ~600 THB and would cut it roughly in half. Boats are counted on the leg above." })
+      S({ city: "28–31 December", area: "", country: "", from: "2026-12-28", to: "2026-12-31",
+        note: "Two ways to spend the three nights before New Year's Eve. Whichever we take, we sleep on Koh Lipe on the 31st.",
+        routes: [
+          R({ label: "Stay in Langkawi", city: "Langkawi", area: "Tanjung Rhu", country: "Malaysia",
+            blurb: "Three more nights at Red Coral, then over to Koh Lipe on the 31st.",
+            transport: { label: "Moves on this path", options: [
+              T({ mode: "Walk", name: "Nothing to move on the 28th", when: "we are already there", minor: true }),
+              T({ mode: "Taxi", name: "Tanjung Rhu → Telaga Harbour", when: "31 Dec · about 40 minutes", minor: true }),
+              T({ mode: "Ferry", name: "Telaga Harbour → Koh Lipe", when: "31 Dec · international ferry", note: "Not booked yet." }),
+              T({ mode: "Longtail boat", name: "Ferry → the beach", when: "Koh Lipe has no pier · ~50 THB each", minor: true })
+            ] },
+            hotels: [ H({ name: "Red Coral Cottage — stay on", where: "Tanjung Rhu", price: 1221,
+              pros: ["Already booked, nothing to organise", "Six settled nights in one bed, no repacking", "Free cancellation either way"],
+              cons: ["We will have seen Tanjung Rhu by day three", "A national park island an hour away, skipped"],
+              note: "2 rooms, 28–31 Dec." }) ] }),
+          R({ label: "Cross to Ko Tarutao", city: "Ko Tarutao", area: "Ao Pante Malacca", country: "Thailand",
+            blurb: "Into Thailand three days early, onto a national park island.",
+            transport: { label: "Moves on this path", options: [
+              T({ mode: "Taxi", name: "Tanjung Rhu → Telaga Harbour", when: "28 Dec · about 40 minutes", minor: true }),
+              T({ mode: "Ferry", name: "Telaga Harbour → Koh Lipe", when: "28 Dec · international ferry", note: "Not booked yet." }),
+              T({ mode: "Speedboat", name: "Koh Lipe → Ko Tarutao", when: "about 1 hour", price: 265, note: "600 THB per person, estimate." }),
+              T({ mode: "Speedboat", name: "Ko Tarutao → Koh Lipe", when: "31 Dec · back for New Year's Eve", price: 265, note: "600 THB per person, estimate." })
+            ] },
+            hotels: [ H({ name: "Ko Tarutao — park bungalows", where: "Ao Pante Malacca, Tarutao National Marine Park", price: 1090,
+              pros: ["Jungle island in a marine park — trails, caves, an old prison camp", "Open November to May, so late December is in season", "Boats run from Koh Lipe, where we sleep on the 31st"],
+              cons: ["Park bungalows and tents only, two restaurants on the island", "No online booking — you call the park, +66 74 783 597", "Two more boat rides with the luggage"],
+              note: "Estimate: 2 aircon bungalows ~1 500 THB × 3 nights, plus 200 THB per person park fee. Fan bungalows are ~600 THB and would halve it." }) ] })
         ] }),
 
       S({ city: "Koh Lipe", area: "", country: "Thailand", from: "2026-12-31", to: "2027-01-02",
-        transport: { label: "→ Koh Lipe for New Year's Eve", options: [
-          T({ mode: "Ferry", name: "Telaga Harbour → Koh Lipe", when: "31 Dec — if we stay in Langkawi", note: "Taxi across Langkawi to Telaga first, about 40 minutes. Then a longtail from the anchored ferry onto the beach — Koh Lipe has no pier, roughly 50 THB each. Not booked yet." }),
-          T({ mode: "Speedboat", name: "Ko Tarutao → Koh Lipe", when: "31 Dec · about 1 hour — if we go to Tarutao", price: 265, note: "Estimate, 600 THB per person. Not booked yet." })
-        ] },
-        hotels: [
-          H({ name: "Sunflower Guesthouse and Animal Rescue", where: "Koh Lipe", price: 1148,
-            note: "2 rooms. Free cancellation. New Year's Eve here.", status: "chosen" })
-        ] }),
+        transport: { label: "", options: [] },
+        hotels: [ H({ name: "Sunflower Guesthouse and Animal Rescue", where: "Koh Lipe", price: 1148, note: "2 rooms. New Year's Eve here. Free cancellation." }) ] }),
 
       S({ city: "Ko Lanta", area: "Klong Dao", country: "Thailand", from: "2027-01-02", to: "2027-01-04",
         transport: { label: "Koh Lipe → Ko Lanta", options: [
-          T({ mode: "Longtail boat", name: "Beach → the ferry anchored offshore", when: "2 Jan, morning", note: "Koh Lipe has no pier. Around 50 THB each, paid on the spot.", status: "chosen" }),
-          T({ mode: "Ferry", name: "Koh Lipe → Saladan pier, Ko Lanta", when: "2 Jan · roughly 3 hours", note: "Not booked yet.", status: "chosen" }),
-          T({ mode: "Tuk-tuk", name: "Saladan pier → Klong Dao", when: "2 Jan · about 10 minutes", note: "Waiting at the pier, no need to arrange.", status: "chosen" })
+          T({ mode: "Longtail boat", name: "Beach → the ferry offshore", when: "2 Jan, morning · ~50 THB each", minor: true }),
+          T({ mode: "Ferry", name: "Koh Lipe → Saladan pier", when: "roughly 3 hours", note: "Not booked yet." }),
+          T({ mode: "Tuk-tuk", name: "Saladan pier → Klong Dao", when: "about 10 minutes", minor: true })
         ] },
-        hotels: [
-          H({ name: "Klongdao Sunset Villa", where: "Ko Lanta", price: 1368, note: "2 rooms. Free cancellation.", status: "chosen" })
-        ] }),
+        hotels: [ H({ name: "Klongdao Sunset Villa", where: "Ko Lanta", price: 1368, note: "2 rooms. Free cancellation." }) ] }),
 
       S({ city: "Krabi", area: "Ao Nam Mao", country: "Thailand", from: "2027-01-04", to: "2027-01-06",
         transport: { label: "Ko Lanta → Ao Nam Mao", options: [
-          T({ mode: "Minivan", name: "Klong Dao → Ao Nam Mao", when: "4 Jan · shared van, two short car ferries getting off the island", note: "Not booked yet. Hotels sell these at the desk.", status: "chosen" })
+          T({ mode: "Minivan", name: "Klong Dao → Ao Nam Mao", when: "4 Jan · two short car ferries off the island", note: "Not booked yet." })
         ] },
-        hotels: [
-          H({ name: "7Sea Beach Pool Villa", where: "Ao Nam Mao", price: 1148, note: "Free cancellation.", status: "chosen" })
-        ] }),
+        hotels: [ H({ name: "7Sea Beach Pool Villa", where: "Ao Nam Mao", price: 1148, note: "Free cancellation." }) ] }),
 
       S({ city: "Khao Sok", area: "Khao Sok National Park", country: "Thailand", from: "2027-01-06", to: "2027-01-09",
         transport: { label: "Krabi → Khao Sok", options: [
-          T({ mode: "Minivan", name: "Ao Nam Mao → Khao Sok", when: "6 Jan · roughly 3 hours inland", note: "Not booked yet.", status: "chosen" })
+          T({ mode: "Minivan", name: "Ao Nam Mao → Khao Sok", when: "6 Jan · roughly 3 hours inland", note: "Not booked yet." })
         ] },
-        hotels: [
-          H({ name: "Monkey Mansion — Jungalows & Tours", where: "Khao Sok National Park", price: 699, note: "Free cancellation.", status: "chosen" })
-        ] }),
+        hotels: [ H({ name: "Monkey Mansion — Jungalows & Tours", where: "Khao Sok National Park", price: 699, note: "Free cancellation." }) ] }),
 
-      S({ city: "Khao Lak or Ko Yao Yai", area: "the one we still have to pick", country: "Thailand", from: "2027-01-09", to: "2027-01-14",
-        decision: "All three are booked with free cancellation, so nothing is lost until we choose. Deciding by: how much the extra comfort is worth, and whether we want the boat hop.",
-        transport: { label: "Khao Sok → wherever we choose", options: [
-          T({ mode: "Minivan", name: "Khao Sok → Khao Lak", when: "9 Jan · straight road transfer", note: "Goes with either Khao Lak hotel. Not booked yet." }),
-          T({ mode: "Speedboat", name: "Khao Sok → Bang Rong pier → Ko Yao Yai", when: "9 Jan · van to the pier, then a boat across", note: "Goes with Blue Bay. The longer door-to-door of the two. Not booked yet." })
-        ] },
-        hotels: [
-          H({ name: "Blue Bay Resort", where: "Ko Yao Yai — pool and beach access", price: 3109,
-            pros: ["Cheapest of the three by a wide margin", "Quiet island between Phuket and Krabi", "Feels like a proper island week, not a strip of resorts"],
-            cons: ["Needs a boat transfer with all the luggage and the girls", "Harder to reach the Khao Lak day trips from here"],
-            note: "Free cancellation." }),
-          H({ name: "Khaolak Laguna Resort", where: "Khao Lak", price: 4411,
-            pros: ["Straight road transfer from Khao Sok, no boat", "Good base for Similan Islands day trips", "Middle of the three on price"],
-            cons: ["More than Blue Bay for a mainland beach"],
-            note: "Free cancellation." }),
-          H({ name: "X10 Khaolak Resort", where: "Khao Lak", price: 7230,
-            pros: ["Same easy road access from Khao Sok", "The most comfortable of the three"],
-            cons: ["By far the most expensive — it eats a big slice of the trip budget", "Costs more than our food budget for the whole month"],
-            note: "Free cancellation." })
+      S({ city: "9–14 January", area: "", country: "", from: "2027-01-09", to: "2027-01-14",
+        note: "Five nights, three places booked, all with free cancellation. Nothing is lost until we pick one.",
+        routes: [
+          R({ label: "Ko Yao Yai", city: "Ko Yao Yai", country: "Thailand", blurb: "Quiet island between Phuket and Krabi.",
+            transport: { label: "Moves on this path", options: [
+              T({ mode: "Minivan", name: "Khao Sok → Bang Rong pier, Phuket", when: "9 Jan", minor: true }),
+              T({ mode: "Speedboat", name: "Bang Rong → Ko Yao Yai", when: "the boat hop", note: "Not booked yet." })
+            ] },
+            hotels: [ H({ name: "Blue Bay Resort", where: "Ko Yao Yai — pool and beach access", price: 3109,
+              pros: ["Much the cheapest of the three", "A proper island week, not a resort strip"],
+              cons: ["A boat transfer with all the luggage and the girls", "Khao Lak day trips are out of reach"] }) ] }),
+          R({ label: "Khao Lak — Laguna", city: "Khao Lak", country: "Thailand", blurb: "Mainland beach, straight road from Khao Sok.",
+            transport: { label: "Moves on this path", options: [
+              T({ mode: "Minivan", name: "Khao Sok → Khao Lak", when: "9 Jan · straight road transfer", note: "Not booked yet." })
+            ] },
+            hotels: [ H({ name: "Khaolak Laguna Resort", where: "Khao Lak", price: 4411,
+              pros: ["No boat, easiest door to door", "Good base for Similan Islands trips"],
+              cons: ["More than Blue Bay for a mainland beach"] }) ] }),
+          R({ label: "Khao Lak — X10", city: "Khao Lak", country: "Thailand", blurb: "Same spot, the comfortable version.",
+            transport: { label: "Moves on this path", options: [
+              T({ mode: "Minivan", name: "Khao Sok → Khao Lak", when: "9 Jan · straight road transfer", note: "Not booked yet." })
+            ] },
+            hotels: [ H({ name: "X10 Khaolak Resort", where: "Khao Lak", price: 7230,
+              pros: ["The most comfortable of the three", "Same easy road access"],
+              cons: ["Costs more than our food budget for the whole month", "Eats a big slice of what is left to pay"] }) ] })
         ] }),
 
       S({ city: "Kuala Lumpur", area: "", country: "Malaysia", from: "2027-01-14", to: "2027-01-17",
         transport: { label: "Thailand → Kuala Lumpur", options: [
-          T({ mode: "Taxi", name: "Hotel → Krabi or Phuket airport", when: "14 Jan · which one depends on where we spend 9–14 Jan", status: "chosen" }),
-          T({ mode: "Flight", name: "Krabi or Phuket → KUL", when: "14 Jan — not booked yet", status: "chosen" }),
-          T({ mode: "Train", name: "KLIA Express or Grab → the apartment", when: "14 Jan · about 30 minutes into the city", note: "Not booked.", status: "chosen" })
+          T({ mode: "Taxi", name: "Hotel → Krabi or Phuket airport", when: "14 Jan · depends on the choice above", minor: true }),
+          T({ mode: "Flight", name: "Krabi or Phuket → KUL", when: "14 Jan", note: "Not booked yet." }),
+          T({ mode: "Train", name: "KLIA Express or Grab into town", when: "about 30 minutes", minor: true })
         ] },
-        hotels: [
-          H({ name: "Dynamic Suites at Eaton Kuala Lumpur", where: "Kuala Lumpur", price: 887,
-            note: "Free cancellation. Door PIN on the booking: 1122.", status: "chosen" })
-        ] })
+        hotels: [ H({ name: "Dynamic Suites at Eaton Kuala Lumpur", where: "Kuala Lumpur", price: 887, note: "Free cancellation. Door PIN: 1122." }) ] })
     ],
     ret: { label: "Kuala Lumpur → home", options: [
-      T({ mode: "Taxi", name: "Apartment → KLIA", when: "17 Jan, evening · leave by about 18:30", status: "chosen" }),
-      T({ mode: "Flight", code: "EY 487", name: "KUL → AUH · Boeing 787-9 · nonstop", when: "Sun 17 Jan, 21:40 GMT+8 → 18 Jan 00:50 GMT+4 · Terminal 1", conf: "8GKD4O", note: "Paid inside the Etihad ticket on the first leg.", paid: true, status: "chosen" }),
-      T({ mode: "Flight", code: "EY 159", name: "AUH → WAW · after a 1h 55m layover", when: "Mon 18 Jan, 02:45 → 06:20 CET · Terminal A", conf: "8GKD4O", note: "Paid inside the Etihad ticket on the first leg.", paid: true, status: "chosen" })
+      T({ mode: "Taxi", name: "Apartment → KLIA", when: "17 Jan · leave by 18:30", minor: true }),
+      T({ mode: "Flight", code: "EY 487", name: "KUL → AUH", when: "17 Jan, 21:40 → 18 Jan 00:50", conf: "8GKD4O", paid: true, note: "Inside the Etihad ticket." }),
+      T({ mode: "Flight", code: "EY 159", name: "AUH → WAW", when: "18 Jan, 02:45 → 06:20 CET", conf: "8GKD4O", paid: true, note: "Inside the Etihad ticket." })
     ] }
   };
 }
+
 var state;
 try { state = JSON.parse(store.get(KEY)) || seed(); } catch (e) { state = seed(); }
-if (!state.stops) state = seed();
+if (!state || !state.stops) state = seed();
+var UI = { editing: false, details: false, more: false, open: {} };
 function save() { store.set(KEY, JSON.stringify(state)); render(); queuePush(); }
 
 /* ---------------- helpers ---------------- */
@@ -424,244 +411,311 @@ function nights(s) {
 function dateShort(d) {
   if (!d) return "?";
   var x = new Date(d);
-  if (isNaN(x)) return "?";
-  return x.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  return isNaN(x) ? "?" : x.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 }
+function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function live(a) { return (a || []).filter(function (x) { return x.status !== "out"; }); }
 function hotelCost(h, n) { return h.priceMode === "night" ? (h.price || 0) * n : (h.price || 0); }
-function live(list) { return (list || []).filter(function (o) { return o.status !== "out"; }); }
+function legCost(t) { return live(t && t.options).reduce(function (a, o) { return a + (o.price || 0); }, 0); }
+function legPaid(t) { return live(t && t.options).reduce(function (a, o) { return a + (o.paid ? (o.price || 0) : 0); }, 0); }
 
-function pickHotel(s) {
-  var n = nights(s), l = live(s.hotels);
-  var chosen = l.filter(function (h) { return h.status === "chosen"; })[0];
-  if (chosen) return { h: chosen, cost: hotelCost(chosen, n), firm: true };
+function pickHotel(list, n) {
+  var l = live(list);
+  var ch = l.filter(function (h) { return h.status === "chosen"; })[0];
+  if (ch) return { h: ch, cost: hotelCost(ch, n), firm: true };
   if (!l.length) return { h: null, cost: 0, firm: true };
   var cheap = l.slice().sort(function (a, b) { return hotelCost(a, n) - hotelCost(b, n); })[0];
   return { h: cheap, cost: hotelCost(cheap, n), firm: false };
 }
-function pickTrans(t) {
-  var l = live(t.options);
-  var chosen = l.filter(function (o) { return o.status === "chosen"; });
-  if (chosen.length) return { items: chosen, cost: chosen.reduce(function (a, o) { return a + (o.price || 0); }, 0), firm: true };
-  if (!l.length) return { items: [], cost: 0, firm: true };
-  var cheap = l.slice().sort(function (a, b) { return (a.price || 0) - (b.price || 0); })[0];
-  return { items: [cheap], cost: cheap.price || 0, firm: false };
+function routeCost(r, n) { return pickHotel(r.hotels, n).cost + legCost(r.transport); }
+function routePaid(r, n) { var p = pickHotel(r.hotels, n); return (p.h && p.h.paid ? p.cost : 0) + legPaid(r.transport); }
+
+function pickRoute(s) {
+  var n = nights(s), l = live(s.routes);
+  var ch = l.filter(function (r) { return r.status === "chosen"; })[0];
+  if (ch) return { r: ch, cost: routeCost(ch, n), firm: true };
+  if (!l.length) return { r: null, cost: 0, firm: true };
+  var cheap = l.slice().sort(function (a, b) { return routeCost(a, n) - routeCost(b, n); })[0];
+  return { r: cheap, cost: routeCost(cheap, n), firm: false };
 }
-function transRange(t) {
-  var l = live(t.options);
-  if (!l.length) return [0, 0];
-  var chosen = l.filter(function (o) { return o.status === "chosen"; });
-  if (chosen.length) { var c = chosen.reduce(function (a, o) { return a + (o.price || 0); }, 0); return [c, c]; }
-  var p = l.map(function (o) { return o.price || 0; });
-  return [Math.min.apply(null, p), Math.max.apply(null, p)];
+function isFork(s) { return !!(s.routes && s.routes.length); }
+function openDecision(s) {
+  if (isFork(s)) return !live(s.routes).some(function (r) { return r.status === "chosen"; });
+  return live(s.hotels).length > 1 && !live(s.hotels).some(function (h) { return h.status === "chosen"; });
 }
+function expanded(s) { return UI.open[s.id] !== undefined ? UI.open[s.id] : openDecision(s); }
 
 function totals() {
-  var hotels = 0, transport = 0, min = 0, max = 0, open = 0, noPrice = 0, paid = 0, paidOff = 0;
-  function tally(item, cost) { if (item && item.paid) paid += cost; }
+  var hotels = 0, transport = 0, min = 0, max = 0, paid = 0, open = 0, noPrice = 0;
+  function scanPrices(t, list, n) {
+    live(t && t.options).forEach(function (o) { if (!o.price) noPrice++; });
+    live(list).forEach(function (h) { if (!h.price) noPrice++; });
+  }
   state.stops.forEach(function (s) {
-    var n = nights(s), p = pickHotel(s);
-    hotels += p.cost;
-    tally(p.h, p.cost);
-    s.hotels.forEach(function (h) { if (h.paid && h !== p.h) paidOff += hotelCost(h, nights(s)); });
-    var l = live(s.hotels);
-    var costs = l.map(function (h) { return hotelCost(h, n); });
-    if (costs.length) { min += Math.min.apply(null, costs); max += Math.max.apply(null, costs); }
-    if (!p.firm && l.length > 1) open++;
-    l.forEach(function (h) { if (!h.price) noPrice++; });
-
-    var t = pickTrans(s.transport);
-    transport += t.cost;
-    t.items.forEach(function (o) { tally(o, o.price || 0); });
-    s.transport.options.forEach(function (o) { if (o.paid && t.items.indexOf(o) === -1) paidOff += o.price || 0; });
-    var r = transRange(s.transport);
-    min += r[0]; max += r[1];
-    if (!t.firm && live(s.transport.options).length > 1) open++;
-    live(s.transport.options).forEach(function (o) { if (!o.price) noPrice++; });
+    var n = nights(s);
+    if (isFork(s)) {
+      var p = pickRoute(s);
+      if (p.r) {
+        hotels += pickHotel(p.r.hotels, n).cost;
+        transport += legCost(p.r.transport);
+        paid += routePaid(p.r, n);
+        scanPrices(p.r.transport, p.r.hotels, n);
+      }
+      var cs = live(s.routes).map(function (r) { return routeCost(r, n); });
+      if (cs.length) { min += Math.min.apply(null, cs); max += Math.max.apply(null, cs); }
+      if (!p.firm) open++;
+    } else {
+      var ph = pickHotel(s.hotels, n);
+      hotels += ph.cost;
+      transport += legCost(s.transport);
+      paid += (ph.h && ph.h.paid ? ph.cost : 0) + legPaid(s.transport);
+      scanPrices(s.transport, s.hotels, n);
+      var hc = live(s.hotels).map(function (h) { return hotelCost(h, n); });
+      var tc = legCost(s.transport);
+      if (hc.length) { min += Math.min.apply(null, hc) + tc; max += Math.max.apply(null, hc) + tc; }
+      else { min += tc; max += tc; }
+      if (!ph.firm && live(s.hotels).length > 1) open++;
+    }
   });
-  var rt = pickTrans(state.ret);
-  transport += rt.cost;
-  rt.items.forEach(function (o) { tally(o, o.price || 0); });
-  state.ret.options.forEach(function (o) { if (o.paid && rt.items.indexOf(o) === -1) paidOff += o.price || 0; });
-  var rr = transRange(state.ret);
-  min += rr[0]; max += rr[1];
+  transport += legCost(state.ret);
+  paid += legPaid(state.ret);
+  min += legCost(state.ret); max += legCost(state.ret);
   live(state.ret.options).forEach(function (o) { if (!o.price) noPrice++; });
 
   var fixed = (state.budget.food || 0) + (state.budget.attractions || 0);
   var total = hotels + transport + fixed;
   return { hotels: hotels, transport: transport, food: state.budget.food || 0, attractions: state.budget.attractions || 0,
-           total: total, min: min + fixed, max: max + fixed, open: open, noPrice: noPrice,
-           paid: paid + paidOff, left: Math.max(0, total - paid) };
+           total: total, min: min + fixed, max: max + fixed, paid: paid, left: Math.max(0, total - paid),
+           open: open, noPrice: noPrice };
 }
 
-function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-function toast(m) {
-  var t = document.getElementById("toast");
-  t.textContent = m; t.classList.add("on");
-  setTimeout(function () { t.classList.remove("on"); }, 1900);
-}
-
+/* ---------------- icons ---------------- */
 var ICONS = {
   Flight: '<path d="M2 15l20-6L2 3l4 6-4 6z"/>',
   Ferry: '<path d="M3 17h18l-2 4H5l-2-4zM6 15l1-6h10l1 6H6zM11 9V4h2v5z"/>',
-  Speedboat: '<path d="M21 11l-3.5 6H5.5L2 12l7.5-1L11 7l2.5 4z"/><path d="M2 19c2 0 2 1.4 4 1.4S8 19 10 19s2 1.4 4 1.4 2-1.4 4-1.4 2 1.4 4 1.4"  fill="none" stroke="#3F8F84" stroke-width="1.6"/>',
+  Speedboat: '<path d="M21 11l-3.5 6H5.5L2 12l7.5-1L11 7l2.5 4z"/>',
   "Longtail boat": '<path d="M3 14l14-2.5 4 5.5H6z"/><path d="M17.4 11.6l4-6.6 1.3.8-3.6 6.4z"/><circle cx="10" cy="9" r="1.7"/>',
   Taxi: '<path d="M2 16V9.5h12l4 4V16h-2.1a2 2 0 11-3.8 0H8.9a2 2 0 11-3.8 0H2z"/><path d="M9 4h6v3H9z"/>',
   Minivan: '<path d="M2 16V8h11l4 4v4h-2.1a2 2 0 11-3.8 0H8.9a2 2 0 11-3.8 0H2z"/>',
   Car: '<path d="M2 16v-4l2-4h12l2 4h2v4h-2.1a2 2 0 11-3.8 0H7.9a2 2 0 11-3.8 0H2z"/>',
   "Tuk-tuk": '<path d="M6 15V8h7l4 4v3z"/><path d="M4 8h4v7H4z"/><circle cx="7" cy="18" r="2"/><circle cx="16" cy="18" r="2"/>',
-  Scooter: '<circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M5 17h6l4-9h4v2h-2.6l-3.4 7z" />',
+  Scooter: '<circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M5 17h6l4-9h4v2h-2.6l-3.4 7z"/>',
   Train: '<path d="M6 3h12v11H6zM5 16h14l2 4H3z"/>',
   Bus: '<path d="M4 3h16v11H4zM4 16h4v3H4zm12 0h4v3h-4z"/>',
   Walk: '<circle cx="12" cy="4" r="2"/><path d="M11 8l-4 6 2 1 2-3 1 4 3 4h2l-3-6V8z"/>',
   Other: '<circle cx="12" cy="12" r="5"/>'
 };
 var ICON_NAMES = ["Flight", "Ferry", "Speedboat", "Longtail boat", "Taxi", "Minivan", "Car", "Tuk-tuk", "Scooter", "Train", "Bus", "Walk", "Other"];
-function icon(name) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[name] || ICONS.Other) + '</svg>'; }
+function icon(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[n] || ICONS.Other) + '</svg>'; }
 function iconOf(o) { return o ? (o.icon || o.mode) : "Other"; }
 
 /* ---------------- render ---------------- */
 function render() {
   document.getElementById("title").innerHTML = state.meta.title;
   document.getElementById("eyebrow").textContent = state.meta.who;
-  var first = state.stops[0], last = state.stops[state.stops.length - 1];
-  var days = 0;
-  if (first && state.meta.homeDate) days = Math.round((new Date(state.meta.homeDate) - new Date(first.from)) / 86400000);
-  var beds = state.stops.reduce(function (a, s) { return a + nights(s); }, 0);
+  var first = state.stops[0];
+  var days = first && state.meta.homeDate ? Math.round((new Date(state.meta.homeDate) - new Date(first.from)) / 86400000) : 0;
   document.getElementById("dates").textContent =
-    (first ? dateShort(first.from) : "?") + " – " + dateShort(state.meta.homeDate || (last && last.to)) +
-    (days ? "  ·  " + days + " days  ·  " + beds + " nights in beds" : "");
+    (first ? dateShort(first.from) : "?") + " – " + dateShort(state.meta.homeDate) + (days ? " · " + days + " days" : "");
 
   var t = totals();
   document.getElementById("tot").textContent = money(t.total);
-  document.getElementById("tmin").textContent = money(t.min);
-  document.getElementById("tmax").textContent = money(t.max);
-  document.getElementById("foodIn").value = t.food;
-  document.getElementById("attrIn").value = t.attractions;
-
-  var flags = [];
-  if (t.open) flags.push(t.open + (t.open === 1 ? " choice" : " choices") + " still open — the cheapest one is in the total");
-  if (t.noPrice) flags.push(t.noPrice + " " + (t.noPrice === 1 ? "item has" : "items have") + " no price yet");
-  document.getElementById("flags").innerHTML = flags.length
-    ? '<span class="flag">' + esc(flags.join(" · ")) + '</span>'
-    : '<span class="flag" style="background:#E2EFE7;color:#3F7A5F">Everything picked and priced</span>';
-
   document.getElementById("paidVal").textContent = money(t.paid);
   document.getElementById("leftVal").textContent = money(t.left);
   document.getElementById("pbarFill").style.width = (t.total ? Math.min(100, t.paid / t.total * 100) : 0) + "%";
 
+  document.getElementById("heroMore").className = "hero-more" + (UI.details ? " on" : "");
   var parts = [["Hotels", t.hotels, "#3F8F84"], ["Transport", t.transport, "#6FB3AE"], ["Food", t.food, "#7FA98C"], ["Activities", t.attractions, "#C58FA0"]];
   var sum = t.total || 1;
   document.getElementById("bar").innerHTML = parts.map(function (p) { return '<i style="width:' + (p[1] / sum * 100) + '%;background:' + p[2] + '"></i>'; }).join("");
   document.getElementById("legend").innerHTML = parts.map(function (p) {
-    return '<span><b class="dot" style="background:' + p[2] + '"></b>' + p[0] + ' <b class="mono" style="font-weight:400">' + money(p[1]) + '</b></span>';
+    return '<span><b class="dot" style="background:' + p[2] + '"></b>' + p[0] + ' <b class="mono" style="font-weight:400;color:#2E4A42">' + money(p[1]) + '</b></span>';
   }).join("");
+  document.getElementById("foodIn").value = t.food;
+  document.getElementById("attrIn").value = t.attractions;
+  document.getElementById("range").innerHTML = 'Between <b class="mono">' + money(t.min) + '</b> and <b class="mono">' + money(t.max) + '</b> depending on what we pick';
+
+  var bits = [];
+  if (t.open) bits.push(t.open === 1 ? "1 decision open" : t.open + " decisions open");
+  if (t.noPrice) bits.push(t.noPrice + " things without a price");
+  document.getElementById("todo").textContent = bits.length ? bits.join(" · ") : "Everything picked and priced.";
+
+  document.getElementById("editBtn").className = UI.editing ? "on" : "";
+  document.getElementById("moreBar").innerHTML = UI.more
+    ? '<button class="ghost tiny" onclick="editTrip()">Trip name</button>' +
+      '<button class="ghost tiny" onclick="addStop()">Add stop</button>' +
+      '<button class="ghost tiny" onclick="exportData()">Download</button>' +
+      '<button class="ghost tiny" onclick="importData()">Load file</button>' +
+      '<button class="ghost tiny" onclick="resetAll()">Reset</button>' : "";
 
   var html = "";
-  state.stops.forEach(function (s) { html += transportRow(s.transport, "stop:" + s.id) + stopCard(s); });
-  html += transportRow(state.ret, "ret");
-  html += '<div class="leg"><div class="rail"><div class="node done"></div></div><div class="transport"><div class="t-label">Home, 18 Jan, 06:20</div></div></div>';
+  state.stops.forEach(function (s) {
+    if (isFork(s)) html += expanded(s) ? forkCard(s) : forkRow(s);
+    else html += legStrip(s.transport, "s:" + s.id) + (expanded(s) ? stopCard(s) : stopRow(s));
+  });
+  html += legStrip(state.ret, "ret");
+  html += '<div class="row"><span class="node"></span><div class="rm"><div class="rc" style="font-size:17px">Home</div>' +
+          '<div class="rs">18 Jan, 06:20</div></div></div>';
   document.getElementById("route").innerHTML = html;
 }
 
-function transportRow(t, ref) {
+/* ---- transport strip ---- */
+function legStrip(t, ref) {
+  if (!t || !t.options) return "";
   var l = live(t.options);
-  var anyChosen = l.filter(function (o) { return o.status === "chosen"; }).length > 0;
-  var cheap = l.length ? Math.min.apply(null, l.map(function (o) { return o.price || 0; })) : 0;
-  var first = iconOf(t.options && t.options[0]);
+  if (!l.length && !UI.editing) return t.label ? "" : '<div class="covered">Getting there is part of the choice above.</div>';
+  var isOpen = UI.open["leg:" + ref];
+  var cost = legCost(t);
+  var head = '<div class="leg" onclick="toggle(\'leg:' + ref + '\')">' +
+    '<span class="icons">' + l.slice(0, 4).map(function (o) { return icon(iconOf(o)); }).join("") + '</span>' +
+    '<span class="lt">' + esc(t.label || "Getting there") + '</span>' +
+    '<span class="lp">' + (cost ? money(cost) : "—") + '</span>' +
+    '<span class="muted">' + (isOpen ? "▴" : "▾") + '</span></div>';
+  if (!isOpen) return head;
 
-  var opts = (t.options || []).map(function (o) {
-    var d = (!anyChosen && l.length > 1 && o.status !== "out") ? (o.price || 0) - cheap : 0;
-    return '<div class="t-opt ' + (o.status === "chosen" ? "chosen" : o.status === "out" ? "out" : "") + '">' +
-      '<span class="t-icon">' + icon(iconOf(o)) + '</span>' +
-      '<div class="t-main">' +
-        '<div class="t-title">' + (o.code ? '<span class="code">' + esc(o.code) + '</span>' : "") + esc(o.name || o.mode) + '</div>' +
-        (o.when ? '<div class="t-sub">' + esc(o.when) + '</div>' : "") +
-        (o.conf ? '<div class="t-sub mono">Ref ' + esc(o.conf) + '</div>' : "") +
-        (o.note ? '<div class="t-sub">' + esc(o.note) + '</div>' : "") +
+  var rows = t.options.map(function (o) {
+    return '<div class="trow' + (o.minor ? " minor" : "") + '">' +
+      '<span class="ti">' + icon(iconOf(o)) + '</span>' +
+      '<div class="tm"><div class="tt">' + (o.code ? '<span class="code">' + esc(o.code) + '</span>' : "") + esc(o.name || o.mode) + '</div>' +
+      (o.when ? '<div class="ts">' + esc(o.when) + '</div>' : "") +
+      (o.conf ? '<div class="ts mono">Ref ' + esc(o.conf) + '</div>' : "") +
+      (o.note ? '<div class="ts">' + esc(o.note) + '</div>' : "") +
+      (UI.editing ? '<div class="acts"><button class="ghost tiny" onclick="editTrans(\'' + ref + '\',\'' + o.id + '\')">edit</button>' +
+        '<button class="ghost tiny" onclick="togglePaidT(\'' + ref + '\',\'' + o.id + '\')">' + (o.paid ? "unpay" : "mark paid") + '</button></div>' : "") +
       '</div>' +
-      '<div class="t-side">' +
-        '<span class="t-price">' + (o.price ? money(o.price) : "— zł") + '</span>' +
-        (o.paid ? '<span class="paid-badge">paid</span>' : "") +
-        (d > 0 ? '<span class="delta up">+' + money(d) + '</span>' : "") +
-        (o.link ? '<a href="' + esc(o.link) + '" target="_blank" rel="noopener">open ↗</a>' : "") +
-        '<button class="tiny ' + (o.status === "chosen" ? "primary" : "") + '" onclick="toggleTrans(\'' + ref + '\',\'' + o.id + '\')">' + (o.status === "chosen" ? "✓ Booked" : "Pick") + '</button>' +
-        '<button class="ghost tiny" onclick="togglePaidTrans(\'' + ref + '\',\'' + o.id + '\')">' + (o.paid ? "not paid" : "mark paid") + '</button>' +
-        '<button class="ghost tiny" onclick="editTrans(\'' + ref + '\',\'' + o.id + '\')">edit</button>' +
-      '</div></div>';
+      '<span class="tp">' + (o.price ? money(o.price) : "—") + (o.paid ? ' <span class="chip paid">paid</span>' : "") + '</span>' +
+      '</div>';
   }).join("");
-
-  return '<div class="leg">' +
-    '<div class="rail"><div class="line"></div><div class="badge">' + icon(first) + '</div><div class="line"></div></div>' +
-    '<div class="transport">' +
-      '<div class="transport-head"><span class="t-label">' + esc(t.label || "Leg") + '</span>' +
-        '<button class="ghost tiny" onclick="addTrans(\'' + ref + '\')">+ option</button>' +
-        '<button class="ghost tiny" onclick="editLegLabel(\'' + ref + '\')">edit</button></div>' +
-      (opts ? '<div class="t-list">' + opts + '</div>' : '<div class="empty" style="margin-top:10px">No transport here yet. Add how we get across.</div>') +
-    '</div></div>';
+  return head + '<div class="leg-open">' + rows +
+    (UI.editing ? '<div class="acts"><button class="tiny" onclick="editTrans(\'' + ref + '\',null)">+ add a move</button>' +
+      '<button class="ghost tiny" onclick="editLegLabel(\'' + ref + '\')">rename leg</button></div>' : "") + '</div>';
 }
 
+/* ---- collapsed stop ---- */
+function stopRow(s) {
+  var n = nights(s), p = pickHotel(s.hotels, n);
+  return '<div class="row" onclick="toggle(\'' + s.id + '\')">' +
+    '<span class="node' + (p.h ? "" : " hollow") + '"></span>' +
+    '<div class="rm"><div class="rc">' + esc(s.city) + '</div>' +
+    '<div class="rs">' + dateShort(s.from) + " – " + dateShort(s.to) + " · " + n + (n === 1 ? " night" : " nights") +
+    (p.h ? " · " + esc(p.h.name) : "") + '</div></div>' +
+    '<div class="rp">' + (p.cost ? money(p.cost) : "—") +
+    '<span class="sub">' + (p.h && p.h.paid ? "paid" : p.cost ? "to pay" : "no price") + '</span></div></div>';
+}
+
+/* ---- expanded stop ---- */
 function stopCard(s) {
-  var n = nights(s), pick = pickHotel(s), tr = pickTrans(s.transport);
+  var n = nights(s), p = pickHotel(s.hotels, n);
   var l = live(s.hotels);
   var costs = l.map(function (h) { return hotelCost(h, n); });
   var cheapest = costs.length ? Math.min.apply(null, costs) : 0;
-  var anyChosen = l.filter(function (h) { return h.status === "chosen"; }).length > 0;
+  var anyChosen = l.some(function (h) { return h.status === "chosen"; });
 
-  var hotels = s.hotels.map(function (h) {
-    var c = hotelCost(h, n), d = c - cheapest;
-    var pros = (h.pros || []).map(function (p) { return '<li class="plus"><i>+</i><span>' + esc(p) + '</span></li>'; }).join("");
-    var cons = (h.cons || []).map(function (p) { return '<li class="minus"><i>−</i><span>' + esc(p) + '</span></li>'; }).join("");
-    var photos = (h.photos || []).map(function (src, i) { return '<img src="' + esc(src) + '" alt="" onclick="zoom(\'' + s.id + '\',\'' + h.id + '\',' + i + ')">'; }).join("");
-    return '<div class="hotel ' + (h.status === "chosen" ? "chosen" : h.status === "out" ? "out" : "") + '">' +
-      '<h3>' + esc(h.name || "Untitled") + '</h3>' +
-      (h.where ? '<div class="where">' + esc(h.where) + '</div>' : "") +
-      (h.link ? '<a class="link" href="' + esc(h.link) + '" target="_blank" rel="noopener">' + esc(h.link.replace(/^https?:\/\//, "").slice(0, 44)) + '</a>' : "") +
-      (photos ? '<div class="photos">' + photos + '</div>' : "") +
-      '<div class="price-line"><span class="big">' + (h.price ? money(c) : "— zł") + '</span>' +
-        '<span class="per">' + (h.priceMode === "night" ? money(h.price) + " × " + n + " nights" : "for the whole stay") + '</span>' +
-        (costs.length > 1 && !anyChosen ? '<span class="delta ' + (d > 0 ? "up" : "base") + '">' + (d > 0 ? "+" + money(d) : "cheapest") + '</span>' : "") +
-        (h.paid ? '<span class="paid-badge">paid</span>' : h.price ? '<span class="owe-badge">to pay</span>' : "") +
-      '</div>' +
-      (pros || cons ? '<ul class="pc">' + pros + cons + '</ul>' : "") +
-      (h.note ? '<div class="hotel-note">' + esc(h.note) + '</div>' : "") +
-      (h.conf ? '<div class="conf">Ref ' + esc(h.conf) + '</div>' : "") +
-      '<div class="hotel-actions">' +
-        '<button class="tiny ' + (h.status === "chosen" ? "primary" : "") + '" onclick="toggleHotel(\'' + s.id + '\',\'' + h.id + '\',\'chosen\')">' + (h.status === "chosen" ? "✓ This one" : "Pick this") + '</button>' +
-        '<button class="ghost tiny" onclick="toggleHotel(\'' + s.id + '\',\'' + h.id + '\',\'out\')">' + (h.status === "out" ? "bring back" : "rule out") + '</button>' +
-        '<span class="spacer"></span>' +
-        '<button class="ghost tiny" onclick="togglePaidHotel(\'' + s.id + '\',\'' + h.id + '\')">' + (h.paid ? "not paid" : "mark paid") + '</button>' +
-        '<button class="ghost tiny" onclick="editHotel(\'' + s.id + '\',\'' + h.id + '\')">edit</button>' +
+  return '<div class="card">' +
+    '<div class="card-head"><h2>' + esc(s.city) +
+      '<small>' + esc([s.area, s.country].filter(Boolean).join(" · ")) + '</small></h2>' +
+      '<div class="when">' + dateShort(s.from) + " – " + dateShort(s.to) + '<br>' + n + (n === 1 ? " night" : " nights") +
+      ' <button class="ghost tiny" onclick="toggle(\'' + s.id + '\')">close</button></div></div>' +
+    (s.note ? '<div class="card-note">' + esc(s.note) + '</div>' : "") +
+    s.hotels.map(function (h) { return stayBlock(h, "s:" + s.id, n, cheapest, costs.length > 1 && !anyChosen); }).join("") +
+    (!s.hotels.length ? '<div class="card-note">No place to sleep here yet.</div>' : "") +
+    (s.decision ? '<div class="decision"><span class="lab">Where we landed</span>' + esc(s.decision) + '</div>' : "") +
+    (UI.editing ? '<div class="acts"><button class="tiny" onclick="editHotel(\'s:' + s.id + '\',null)">+ add a stay</button>' +
+      '<button class="ghost tiny" onclick="editStop(\'' + s.id + '\')">stop details</button></div>' : "") +
+    '</div>';
+}
+
+/* ---- one stay ---- */
+function stayBlock(h, ref, n, cheapest, showDelta) {
+  var c = hotelCost(h, n), d = c - cheapest;
+  return '<div class="stay' + (h.status === "out" ? " muted" : "") + '">' +
+    '<div class="stay-head"><div><span class="stay-name">' + esc(h.name) + '</span>' +
+      (h.where ? '<div class="stay-where">' + esc(h.where) + '</div>' : "") + '</div>' +
+    '<div style="text-align:right"><span class="stay-price">' + (h.price ? money(c) : "—") + '</span><br>' +
+      (h.paid ? '<span class="chip paid">paid</span>' : h.price ? '<span class="chip owe">to pay</span>' : "") +
+      (showDelta && d > 0 ? ' <span class="chip up">+' + money(d) + '</span>' : "") + '</div></div>' +
+    (h.link ? '<a class="link" href="' + esc(h.link) + '" target="_blank" rel="noopener">open the booking ↗</a>' : "") +
+    ((h.photos || []).length ? '<div class="photos">' + h.photos.map(function (src, i) {
+      return '<img src="' + esc(src) + '" alt="" onclick="zoom(\'' + ref + '\',\'' + h.id + '\',' + i + ')">'; }).join("") + '</div>' : "") +
+    ((h.pros || []).length || (h.cons || []).length ? '<ul class="pc">' +
+      (h.pros || []).map(function (x) { return '<li class="plus"><i>+</i><span>' + esc(x) + '</span></li>'; }).join("") +
+      (h.cons || []).map(function (x) { return '<li class="minus"><i>−</i><span>' + esc(x) + '</span></li>'; }).join("") + '</ul>' : "") +
+    (h.note ? '<div class="small-note">' + esc(h.note) + '</div>' : "") +
+    (h.conf ? '<div class="conf">Ref ' + esc(h.conf) + '</div>' : "") +
+    (UI.editing ? '<div class="acts">' +
+      '<button class="ghost tiny" onclick="editHotel(\'' + ref + '\',\'' + h.id + '\')">edit</button>' +
+      '<button class="ghost tiny" onclick="togglePaidH(\'' + ref + '\',\'' + h.id + '\')">' + (h.paid ? "unpay" : "mark paid") + '</button>' +
+      '</div>' : "") +
+    '</div>';
+}
+
+/* ---- fork ---- */
+function forkRow(s) {
+  var p = pickRoute(s), n = nights(s);
+  var h = p.r ? pickHotel(p.r.hotels, n).h : null;
+  return '<div class="row" onclick="toggle(\'' + s.id + '\')">' +
+    '<span class="node"></span><div class="rm">' +
+    '<div class="rc">' + esc(p.r ? p.r.city : s.city) + '</div>' +
+    '<div class="rs">' + dateShort(s.from) + " – " + dateShort(s.to) + " · " + n + " nights" + (h ? " · " + esc(h.name) : "") + '</div></div>' +
+    '<div class="rp">' + money(p.cost) + '<span class="sub">chosen way</span></div></div>';
+}
+
+function forkCard(s) {
+  var n = nights(s);
+  var cs = live(s.routes).map(function (r) { return routeCost(r, n); });
+  var cheapest = cs.length ? Math.min.apply(null, cs) : 0;
+  var settled = live(s.routes).some(function (r) { return r.status === "chosen"; });
+
+  var paths = s.routes.map(function (r) {
+    var cost = routeCost(r, n), d = cost - cheapest;
+    var ph = pickHotel(r.hotels, n);
+    return '<div class="path' + (r.status === "chosen" ? " chosen" : r.status === "out" ? " out" : "") + '">' +
+      '<div class="path-name">' + esc(r.label) + '</div>' +
+      (r.blurb ? '<div class="path-blurb">' + esc(r.blurb) + '</div>' : "") +
+      '<div class="path-total"><b>' + money(cost) + '</b>' +
+        (!settled && cs.length > 1 ? (d > 0 ? '<span class="chip up">+' + money(d) + '</span>' : '<span class="chip best">cheapest</span>') : "") + '</div>' +
+      '<div class="path-split">' + money(ph.cost) + ' to sleep · ' + money(legCost(r.transport)) + ' to move</div>' +
+      '<div class="path-moves">' + legStrip(r.transport, "r:" + s.id + ":" + r.id) + '</div>' +
+      r.hotels.map(function (h) { return stayBlock(h, "r:" + s.id + ":" + r.id, n, 0, false); }).join("") +
+      '<div class="acts">' +
+        '<button class="tiny ' + (r.status === "chosen" ? "primary" : "") + '" onclick="chooseRoute(\'' + s.id + '\',\'' + r.id + '\')">' +
+          (r.status === "chosen" ? "✓ This is the plan" : "Take this way") + '</button>' +
+        (UI.editing ? '<button class="ghost tiny" onclick="editRoute(\'' + s.id + '\',\'' + r.id + '\')">edit</button>' : "") +
       '</div></div>';
   }).join("");
 
-  return '<div class="leg">' +
-    '<div class="rail"><div class="node' + (anyChosen ? " done" : "") + '"></div><div class="line solid"></div></div>' +
-    '<div class="stop">' +
-      '<div class="stop-head">' +
-        '<h2>' + esc(s.city) + '<small>' + esc([s.area, s.country].filter(Boolean).join(" · ")) + '</small></h2>' +
-        '<div class="stop-when"><div class="d">' + dateShort(s.from) + " – " + dateShort(s.to) + '</div>' +
-          '<div class="n">' + n + (n === 1 ? " night" : " nights") + '</div>' +
-          '<button class="ghost tiny" onclick="editStop(\'' + s.id + '\')">edit</button></div>' +
-      '</div>' +
-      (s.note ? '<div class="stop-note">' + esc(s.note) + '</div>' : "") +
-      '<div class="stop-cost">' +
-        '<span>Bed <span class="val">' + money(pick.cost) + '</span></span>' +
-        '<span>Getting here <span class="val">' + money(tr.cost) + '</span></span>' +
-        '<span class="val">= ' + money(pick.cost + tr.cost) + '</span>' +
-        (l.length ? (anyChosen ? '<span class="tag ok">settled</span>' : '<span class="tag">to decide</span>') : "") +
-      '</div>' +
-      (hotels ? '<div class="hotels">' + hotels + '</div>' : '<div class="empty">No place to sleep here yet. Add the first option — price, link, photos, the good and the bad.</div>') +
-      (s.decision ? '<div class="decision"><span class="lab">Where we landed</span>' + esc(s.decision) + '</div>' : "") +
-      '<div class="hotel-actions" style="border:0;padding-top:14px">' +
-        '<button class="tiny" onclick="addHotel(\'' + s.id + '\')">+ Add a place to stay</button>' +
-        '<button class="ghost tiny" onclick="editStop(\'' + s.id + '\')">Notes & decision</button>' +
-      '</div>' +
-    '</div></div>';
+  return '<div class="fork">' +
+    '<div class="fork-head"><div><div class="fork-tag">' + (settled ? "Decided" : "Two ways from here") + '</div>' +
+      '<h2>' + esc(s.city) + '</h2></div>' +
+    '<div class="when">' + dateShort(s.from) + " – " + dateShort(s.to) + " · " + n + " nights" +
+      ' <button class="ghost tiny" onclick="toggle(\'' + s.id + '\')">close</button></div></div>' +
+    (s.note ? '<div class="card-note">' + esc(s.note) + '</div>' : "") +
+    '<div class="paths">' + paths + '</div>' +
+    (s.decision ? '<div class="decision"><span class="lab">Where we landed</span>' + esc(s.decision) + '</div>' : "") +
+    (UI.editing ? '<div class="acts"><button class="ghost tiny" onclick="editStop(\'' + s.id + '\')">stretch details</button></div>' : "") +
+    '</div>';
 }
 
-/* ---------------- lookups & modal ---------------- */
+function toggle(id) { UI.open[id] = !(UI.open[id] !== undefined ? UI.open[id] : (id.indexOf("leg:") === 0 ? false : openDecision(getStop(id) || { hotels: [] }))); render(); }
+function chooseRoute(sid, rid) {
+  var s = getStop(sid);
+  s.routes.forEach(function (r) { r.status = r.id === rid ? (r.status === "chosen" ? "option" : "chosen") : (r.status === "chosen" ? "option" : r.status); });
+  save();
+}
+
+/* ---------------- lookups ---------------- */
 function getStop(id) { return state.stops.filter(function (s) { return s.id === id; })[0]; }
-function getLeg(ref) { return ref === "ret" ? state.ret : getStop(ref.split(":")[1]).transport; }
+function getRoute(sid, rid) { return getStop(sid).routes.filter(function (r) { return r.id === rid; })[0]; }
+function owner(ref) {
+  if (ref === "ret") return { transport: state.ret, hotels: [] };
+  var p = ref.split(":");
+  if (p[0] === "s") return getStop(p[1]);
+  return getRoute(p[1], p[2]);
+}
+function getLeg(ref) { return ref === "ret" ? state.ret : owner(ref).transport; }
+function getHotels(ref) { return owner(ref).hotels; }
+
+/* ---------------- modal ---------------- */
 var veil = document.getElementById("veil"), modalBox = document.getElementById("modal");
 function closeModal() { veil.classList.remove("on"); modalBox.innerHTML = ""; }
 veil.addEventListener("click", function (e) { if (e.target === veil) closeModal(); });
@@ -669,14 +723,14 @@ document.addEventListener("keydown", function (e) { if (e.key === "Escape") { cl
 function openModal(h) { modalBox.innerHTML = h; veil.classList.add("on"); var f = modalBox.querySelector("input,textarea,select"); if (f) f.focus(); }
 function val(id) { var e = document.getElementById(id); return e ? e.value : ""; }
 function num(id) { return parseFloat(val(id).replace(",", ".")) || 0; }
-function lines(id) { return val(id).split("\n").map(function (s) { return s.trim(); }).filter(Boolean); }
+function lines(id) { return val(id).split("\n").map(function (x) { return x.trim(); }).filter(Boolean); }
+function toast(m) { var t = document.getElementById("toast"); t.textContent = m; t.classList.add("on"); setTimeout(function () { t.classList.remove("on"); }, 1900); }
 
-/* ---------------- trip ---------------- */
 function editTrip() {
   openModal('<h3>The trip</h3>' +
     '<div class="field"><label>Title</label><input id="mTitle" value="' + esc(state.meta.title) + '"></div>' +
-    '<div class="field"><label>Who is going</label><input id="mWho" value="' + esc(state.meta.who) + '"></div>' +
-    '<div class="row2"><div class="field"><label>Back home on</label><input id="mHome" type="date" value="' + esc(state.meta.homeDate || "") + '"></div>' +
+    '<div class="field"><label>Subtitle</label><input id="mWho" value="' + esc(state.meta.who) + '"></div>' +
+    '<div class="row2"><div class="field"><label>Back home</label><input id="mHome" type="date" value="' + esc(state.meta.homeDate || "") + '"></div>' +
     '<div class="field"><label>Currency</label><input id="mCur" value="' + esc(state.meta.currency) + '"></div></div>' +
     '<div class="modal-actions"><button onclick="closeModal()">Cancel</button><button class="primary" onclick="saveTrip()">Save</button></div>');
 }
@@ -691,32 +745,30 @@ function setFixed() {
   save();
 }
 
-/* ---------------- stops ---------------- */
 function addStop() {
   var s = { id: uid(), city: "", area: "", country: "", from: "", to: "", note: "", decision: "", transport: { label: "New leg", options: [] }, hotels: [] };
-  state.stops.push(s); save(); editStop(s.id);
+  state.stops.push(s); UI.editing = true; save(); editStop(s.id);
 }
 function editStop(id) {
   var s = getStop(id);
   openModal('<h3>' + (s.city ? esc(s.city) : "New stop") + '</h3>' +
-    '<div class="row2"><div class="field"><label>Place</label><input id="sCity" value="' + esc(s.city) + '"></div>' +
+    '<div class="row2"><div class="field"><label>Name</label><input id="sCity" value="' + esc(s.city) + '"></div>' +
     '<div class="field"><label>Area</label><input id="sArea" value="' + esc(s.area || "") + '"></div></div>' +
     '<div class="field"><label>Country</label><input id="sCountry" value="' + esc(s.country) + '"></div>' +
     '<div class="row2"><div class="field"><label>Arrive</label><input id="sFrom" type="date" value="' + esc(s.from) + '"></div>' +
     '<div class="field"><label>Leave</label><input id="sTo" type="date" value="' + esc(s.to) + '"></div></div>' +
     '<div class="field"><label>Notes</label><textarea id="sNote">' + esc(s.note) + '</textarea></div>' +
-    '<div class="field"><label>Where we landed</label><textarea id="sDec" placeholder="e.g. Going with Blue Bay — the boat is worth 1 300 zł to us.">' + esc(s.decision) + '</textarea></div>' +
-    '<div class="modal-actions"><button class="left ghost" onclick="delStop(\'' + id + '\')">Delete stop</button>' +
-    '<button onclick="closeModal()">Cancel</button><button class="primary" onclick="saveStop(\'' + id + '\')">Save</button></div>');
+    '<div class="field"><label>Where we landed</label><textarea id="sDec">' + esc(s.decision) + '</textarea></div>' +
+    (isFork(s) ? '' : '<div class="hint">Turn this into a fork to compare two whole ways of doing this stretch.</div>') +
+    '<div class="modal-actions">' +
+      '<button class="left ghost" onclick="delStop(\'' + id + '\')">Delete</button>' +
+      (isFork(s) ? '<button onclick="addRoute(\'' + id + '\')">+ another way</button>' : '<button onclick="makeFork(\'' + id + '\')">Make it a fork</button>') +
+      '<button onclick="closeModal()">Cancel</button><button class="primary" onclick="saveStop(\'' + id + '\')">Save</button></div>');
 }
 function saveStop(id) {
   var s = getStop(id);
   s.city = val("sCity"); s.area = val("sArea"); s.country = val("sCountry");
   s.from = val("sFrom"); s.to = val("sTo"); s.note = val("sNote"); s.decision = val("sDec");
-  if (s.transport.label === "New leg") {
-    var i = state.stops.indexOf(s), prev = state.stops[i - 1];
-    s.transport.label = (prev ? prev.city : "Home") + " → " + (s.city || "?");
-  }
   closeModal(); save();
 }
 function delStop(id) {
@@ -724,35 +776,72 @@ function delStop(id) {
   state.stops = state.stops.filter(function (s) { return s.id !== id; });
   closeModal(); save();
 }
-
-/* ---------------- hotels ---------------- */
-var draftPhotos = [];
-function addHotel(sid) { editHotel(sid, null); }
-function editHotel(sid, hid) {
+function makeFork(id) {
+  var s = getStop(id);
+  s.routes = [
+    { id: uid(), label: s.city || "Way one", city: s.city, area: s.area, country: s.country, blurb: "", status: "option",
+      transport: { label: "Moves on this path", options: (s.transport && s.transport.options) || [] }, hotels: s.hotels || [] },
+    { id: uid(), label: "Way two", city: "", area: "", country: "", blurb: "", status: "option",
+      transport: { label: "Moves on this path", options: [] }, hotels: [] }
+  ];
+  s.transport = { label: "", options: [] }; s.hotels = [];
+  closeModal(); save();
+}
+function addRoute(id) {
+  var s = getStop(id);
+  s.routes.push({ id: uid(), label: "Another way", city: "", area: "", country: "", blurb: "", status: "option",
+    transport: { label: "Moves on this path", options: [] }, hotels: [] });
+  closeModal(); save();
+}
+function editRoute(sid, rid) {
+  var r = getRoute(sid, rid);
+  openModal('<h3>' + esc(r.label) + '</h3>' +
+    '<div class="field"><label>Short name</label><input id="rLabel" value="' + esc(r.label) + '"></div>' +
+    '<div class="field"><label>One line about it</label><input id="rBlurb" value="' + esc(r.blurb || "") + '"></div>' +
+    '<div class="row2"><div class="field"><label>Where we end up</label><input id="rCity" value="' + esc(r.city || "") + '"></div>' +
+    '<div class="field"><label>Country</label><input id="rCountry" value="' + esc(r.country || "") + '"></div></div>' +
+    '<div class="modal-actions"><button class="left ghost" onclick="delRoute(\'' + sid + '\',\'' + rid + '\')">Delete this way</button>' +
+    '<button onclick="editHotel(\'r:' + sid + ':' + rid + '\',null)">+ a stay</button>' +
+    '<button class="primary" onclick="saveRoute(\'' + sid + '\',\'' + rid + '\')">Save</button></div>');
+}
+function saveRoute(sid, rid) {
+  var r = getRoute(sid, rid);
+  r.label = val("rLabel"); r.blurb = val("rBlurb"); r.city = val("rCity"); r.country = val("rCountry");
+  closeModal(); save();
+}
+function delRoute(sid, rid) {
+  if (!confirm("Delete this way?")) return;
   var s = getStop(sid);
-  var h = hid ? s.hotels.filter(function (x) { return x.id === hid; })[0]
-              : { id: uid(), name: "", where: "", link: "", price: 0, priceMode: "total", conf: "", pros: [], cons: [], photos: [], note: "", status: "option" };
+  s.routes = s.routes.filter(function (r) { return r.id !== rid; });
+  if (s.routes.length < 2) { toast("A fork needs two ways — add another or delete the stop"); }
+  closeModal(); save();
+}
+
+/* ---- hotels ---- */
+var draftPhotos = [];
+function editHotel(ref, hid) {
+  var list = getHotels(ref);
+  var h = hid ? list.filter(function (x) { return x.id === hid; })[0]
+              : { id: uid(), name: "", where: "", link: "", price: 0, priceMode: "total", conf: "", pros: [], cons: [], photos: [], note: "", status: "chosen", paid: false };
   draftPhotos = (h.photos || []).slice();
-  openModal('<h3>' + (hid ? "Edit stay" : "New place to stay") + ' — ' + esc(s.city) + '</h3>' +
+  openModal('<h3>' + (hid ? "Edit stay" : "New stay") + '</h3>' +
     '<div class="field"><label>Name</label><input id="hName" value="' + esc(h.name) + '"></div>' +
-    '<div class="field"><label>Where it is</label><input id="hWhere" value="' + esc(h.where || "") + '"></div>' +
-    '<div class="field"><label>Link</label><input id="hLink" placeholder="https://…" value="' + esc(h.link) + '"></div>' +
+    '<div class="field"><label>Where</label><input id="hWhere" value="' + esc(h.where || "") + '"></div>' +
+    '<div class="field"><label>Link</label><input id="hLink" placeholder="https://…" value="' + esc(h.link || "") + '"></div>' +
     '<div class="row2"><div class="field"><label>Price</label><input id="hPrice" class="mono" type="number" min="0" step="10" value="' + (h.price || 0) + '"></div>' +
     '<div class="field"><label>That price is</label><select id="hMode"><option value="total"' + (h.priceMode !== "night" ? " selected" : "") + '>for the whole stay</option><option value="night"' + (h.priceMode === "night" ? " selected" : "") + '>per night</option></select></div></div>' +
     '<div class="field"><label>Booking reference</label><input id="hConf" value="' + esc(h.conf || "") + '"></div>' +
-    '<div class="field"><label>What is good (one per line)</label><textarea id="hPros">' + esc((h.pros || []).join("\n")) + '</textarea></div>' +
-    '<div class="field"><label>What is not (one per line)</label><textarea id="hCons">' + esc((h.cons || []).join("\n")) + '</textarea></div>' +
-    '<div class="field"><label>Notes</label><textarea id="hNote" style="min-height:56px">' + esc(h.note) + '</textarea></div>' +
-    '<label class="paidbox"><input type="checkbox" id="hPaid"' + (h.paid ? " checked" : "") + '> Already paid for</label>' +
+    '<div class="field"><label>Good things (one per line)</label><textarea id="hPros">' + esc((h.pros || []).join("\n")) + '</textarea></div>' +
+    '<div class="field"><label>Less good (one per line)</label><textarea id="hCons">' + esc((h.cons || []).join("\n")) + '</textarea></div>' +
+    '<div class="field"><label>Notes</label><textarea id="hNote" style="min-height:54px">' + esc(h.note || "") + '</textarea></div>' +
+    '<label class="checkbox"><input type="checkbox" id="hPaid"' + (h.paid ? " checked" : "") + '> Already paid for</label>' +
     '<div class="field"><label>Photos</label>' +
       '<div style="display:flex;gap:8px"><input id="hPhotoUrl" placeholder="paste an image link"><button onclick="addPhotoUrl()">Add</button></div>' +
-      '<div style="margin-top:8px"><input id="hPhotoFile" type="file" accept="image/*" multiple onchange="addPhotoFiles(this)" style="border:0;padding-left:0"></div>' +
-      '<div class="thumbs" id="thumbs"></div>' +
-      '<div class="hint">Screenshots work too — they get shrunk before saving.</div>' +
-    '</div>' +
-    '<div class="modal-actions">' + (hid ? '<button class="left ghost" onclick="delHotel(\'' + sid + '\',\'' + hid + '\')">Delete</button>' : "") +
+      '<div style="margin-top:8px"><input type="file" accept="image/*" multiple onchange="addPhotoFiles(this)" style="border:0;padding-left:0"></div>' +
+      '<div class="thumbs" id="thumbs"></div></div>' +
+    '<div class="modal-actions">' + (hid ? '<button class="left ghost" onclick="delHotel(\'' + ref + '\',\'' + hid + '\')">Delete</button>' : "") +
     '<button onclick="closeModal()">Cancel</button>' +
-    '<button class="primary" onclick="saveHotel(\'' + sid + '\',\'' + (hid || h.id) + '\',' + (hid ? "false" : "true") + ')">Save</button></div>');
+    '<button class="primary" onclick="saveHotel(\'' + ref + '\',\'' + (hid || h.id) + '\',' + (hid ? "false" : "true") + ')">Save</button></div>');
   drawThumbs();
 }
 function drawThumbs() {
@@ -760,11 +849,7 @@ function drawThumbs() {
     return '<span class="thumb"><img src="' + esc(p) + '" alt=""><button onclick="rmPhoto(' + i + ')">×</button></span>';
   }).join("");
 }
-function addPhotoUrl() {
-  var u = val("hPhotoUrl").trim();
-  if (!u) return;
-  draftPhotos.push(u); document.getElementById("hPhotoUrl").value = ""; drawThumbs();
-}
+function addPhotoUrl() { var u = val("hPhotoUrl").trim(); if (!u) return; draftPhotos.push(u); document.getElementById("hPhotoUrl").value = ""; drawThumbs(); }
 function rmPhoto(i) { draftPhotos.splice(i, 1); drawThumbs(); }
 function addPhotoFiles(input) {
   Array.prototype.forEach.call(input.files, function (file) {
@@ -774,11 +859,9 @@ function addPhotoFiles(input) {
       img.onload = function () {
         var max = 900, w = img.width, hh = img.height;
         if (w > max) { hh = Math.round(hh * max / w); w = max; }
-        var c = document.createElement("canvas");
-        c.width = w; c.height = hh;
+        var c = document.createElement("canvas"); c.width = w; c.height = hh;
         c.getContext("2d").drawImage(img, 0, 0, w, hh);
-        draftPhotos.push(c.toDataURL("image/jpeg", 0.72));
-        drawThumbs();
+        draftPhotos.push(c.toDataURL("image/jpeg", 0.72)); drawThumbs();
       };
       img.src = e.target.result;
     };
@@ -786,71 +869,53 @@ function addPhotoFiles(input) {
   });
   input.value = "";
 }
-function saveHotel(sid, hid, isNew) {
-  var s = getStop(sid);
-  var h = isNew ? { id: hid, status: "option" } : s.hotels.filter(function (x) { return x.id === hid; })[0];
+function saveHotel(ref, hid, isNew) {
+  var list = getHotels(ref);
+  var h = isNew ? { id: hid, status: "chosen" } : list.filter(function (x) { return x.id === hid; })[0];
   h.name = val("hName"); h.where = val("hWhere"); h.link = val("hLink").trim();
   h.price = num("hPrice"); h.priceMode = val("hMode"); h.conf = val("hConf");
-  h.pros = lines("hPros"); h.cons = lines("hCons"); h.note = val("hNote"); h.photos = draftPhotos.slice();
-  h.paid = document.getElementById("hPaid").checked;
-  if (isNew) s.hotels.push(h);
+  h.pros = lines("hPros"); h.cons = lines("hCons"); h.note = val("hNote");
+  h.photos = draftPhotos.slice(); h.paid = document.getElementById("hPaid").checked;
+  if (isNew) list.push(h);
   closeModal(); save();
 }
-function delHotel(sid, hid) {
-  if (!confirm("Delete this option?")) return;
-  var s = getStop(sid);
-  s.hotels = s.hotels.filter(function (h) { return h.id !== hid; });
+function delHotel(ref, hid) {
+  if (!confirm("Delete this stay?")) return;
+  var o = owner(ref);
+  o.hotels = o.hotels.filter(function (h) { return h.id !== hid; });
   closeModal(); save();
 }
-function toggleHotel(sid, hid, what) {
-  var s = getStop(sid);
-  s.hotels.forEach(function (h) {
-    if (h.id !== hid) { if (what === "chosen" && h.status === "chosen") h.status = "option"; return; }
-    if (what === "chosen") h.status = h.status === "chosen" ? "option" : "chosen";
-    else h.status = h.status === "out" ? "option" : "out";
-  });
-  save();
-}
-function togglePaidHotel(sid, hid) {
-  var h = getStop(sid).hotels.filter(function (x) { return x.id === hid; })[0];
-  h.paid = !h.paid; save();
-}
-function togglePaidTrans(ref, oid) {
-  var o = getLeg(ref).options.filter(function (x) { return x.id === oid; })[0];
-  o.paid = !o.paid; save();
-}
-function zoom(sid, hid, i) {
-  var h = getStop(sid).hotels.filter(function (x) { return x.id === hid; })[0];
+function togglePaidH(ref, hid) { var h = getHotels(ref).filter(function (x) { return x.id === hid; })[0]; h.paid = !h.paid; save(); }
+function zoom(ref, hid, i) {
+  var h = getHotels(ref).filter(function (x) { return x.id === hid; })[0];
   document.getElementById("lightboxImg").src = h.photos[i];
   document.getElementById("lightbox").classList.add("on");
 }
 
-/* ---------------- transport ---------------- */
+/* ---- transport ---- */
 function editLegLabel(ref) {
   var t = getLeg(ref);
   openModal('<h3>This leg</h3><div class="field"><label>From → to</label><input id="lLabel" value="' + esc(t.label || "") + '"></div>' +
     '<div class="modal-actions"><button onclick="closeModal()">Cancel</button><button class="primary" onclick="saveLegLabel(\'' + ref + '\')">Save</button></div>');
 }
 function saveLegLabel(ref) { getLeg(ref).label = val("lLabel"); closeModal(); save(); }
-function addTrans(ref) { editTrans(ref, null); }
 function editTrans(ref, oid) {
   var t = getLeg(ref);
   var o = oid ? t.options.filter(function (x) { return x.id === oid; })[0]
-              : { id: uid(), mode: "Flight", code: "", name: "", when: "", conf: "", price: 0, link: "", note: "", status: "option" };
-  var modes = ICON_NAMES;
-  var chosenIcon = iconOf(o);
-  openModal('<h3>' + (oid ? "Edit transport" : "New way to get there") + '</h3>' +
+              : { id: uid(), mode: "Flight", code: "", name: "", when: "", conf: "", price: 0, link: "", note: "", status: "chosen", paid: false, minor: false };
+  openModal('<h3>' + (oid ? "Edit this move" : "New move") + '</h3>' +
     '<div class="row2"><div class="field"><label>How</label><select id="tMode">' +
-      modes.map(function (m) { return '<option' + (o.mode === m ? " selected" : "") + '>' + m + '</option>'; }).join("") + '</select></div>' +
+      ICON_NAMES.map(function (m) { return '<option' + (o.mode === m ? " selected" : "") + '>' + m + '</option>'; }).join("") + '</select></div>' +
     '<div class="field"><label>Price (all of us)</label><input id="tPrice" class="mono" type="number" min="0" step="10" value="' + (o.price || 0) + '"></div></div>' +
-    '<div class="field"><label>Flight or route number</label><input id="tCode" placeholder="e.g. EY 160" value="' + esc(o.code || "") + '"></div>' +
-    '<div class="field"><label>Details</label><input id="tName" placeholder="e.g. WAW → AUH · nonstop" value="' + esc(o.name) + '"></div>' +
-    '<div class="field"><label>When</label><input id="tWhen" placeholder="e.g. Tue 22 Dec, 10:15 → 19:00" value="' + esc(o.when || "") + '"></div>' +
-    '<div class="row2"><div class="field"><label>Booking reference</label><input id="tConf" value="' + esc(o.conf || "") + '"></div>' +
-    '<div class="field"><label>Link</label><input id="tLink" placeholder="https://…" value="' + esc(o.link) + '"></div></div>' +
+    '<div class="field"><label>Number</label><input id="tCode" placeholder="e.g. EY 160" value="' + esc(o.code || "") + '"></div>' +
+    '<div class="field"><label>Details</label><input id="tName" value="' + esc(o.name || "") + '"></div>' +
+    '<div class="field"><label>When</label><input id="tWhen" value="' + esc(o.when || "") + '"></div>' +
+    '<div class="row2"><div class="field"><label>Reference</label><input id="tConf" value="' + esc(o.conf || "") + '"></div>' +
+    '<div class="field"><label>Link</label><input id="tLink" value="' + esc(o.link || "") + '"></div></div>' +
     '<div class="field"><label>Notes</label><input id="tNote" value="' + esc(o.note || "") + '"></div>' +
-    '<div class="field"><label>Icon on the route</label><div class="iconpick" id="iconPick"></div><input type="hidden" id="tIcon" value="' + esc(chosenIcon) + '"></div>' +
-    '<label class="paidbox"><input type="checkbox" id="tPaid"' + (o.paid ? " checked" : "") + '> Already paid for</label>' +
+    '<div class="field"><label>Icon</label><div class="iconpick" id="iconPick"></div><input type="hidden" id="tIcon" value="' + esc(iconOf(o)) + '"></div>' +
+    '<label class="checkbox"><input type="checkbox" id="tPaid"' + (o.paid ? " checked" : "") + '> Already paid for</label>' +
+    '<label class="checkbox"><input type="checkbox" id="tMinor"' + (o.minor ? " checked" : "") + '> Just a transfer — keep it quiet</label>' +
     '<div class="modal-actions">' + (oid ? '<button class="left ghost" onclick="delTrans(\'' + ref + '\',\'' + oid + '\')">Delete</button>' : "") +
     '<button onclick="closeModal()">Cancel</button>' +
     '<button class="primary" onclick="saveTrans(\'' + ref + '\',\'' + (oid || o.id) + '\',' + (oid ? "false" : "true") + ')">Save</button></div>');
@@ -859,18 +924,20 @@ function editTrans(ref, oid) {
 function drawIconPick() {
   var cur = val("tIcon");
   document.getElementById("iconPick").innerHTML = ICON_NAMES.map(function (n) {
-    return '<button title="' + n + '" class="' + (n === cur ? "on" : "") + '" onclick="pickIcon(\'' + n.replace(/'/g, "") + '\')">' + icon(n) + '</button>';
+    return '<button title="' + n + '" class="' + (n === cur ? "on" : "") + '" onclick="pickIcon(\'' + n + '\')">' + icon(n) + '</button>';
   }).join("");
 }
 function pickIcon(n) { document.getElementById("tIcon").value = n; drawIconPick(); }
 function saveTrans(ref, oid, isNew) {
   var t = getLeg(ref);
-  var o = isNew ? { id: oid, status: "option" } : t.options.filter(function (x) { return x.id === oid; })[0];
+  var o = isNew ? { id: oid, status: "chosen" } : t.options.filter(function (x) { return x.id === oid; })[0];
   o.mode = val("tMode"); o.code = val("tCode"); o.name = val("tName"); o.when = val("tWhen");
   o.conf = val("tConf"); o.price = num("tPrice"); o.link = val("tLink").trim(); o.note = val("tNote");
   o.icon = val("tIcon") || o.mode;
   o.paid = document.getElementById("tPaid").checked;
+  o.minor = document.getElementById("tMinor").checked;
   if (isNew) t.options.push(o);
+  UI.open["leg:" + ref] = true;
   closeModal(); save();
 }
 function delTrans(ref, oid) {
@@ -878,12 +945,7 @@ function delTrans(ref, oid) {
   t.options = t.options.filter(function (o) { return o.id !== oid; });
   closeModal(); save();
 }
-function toggleTrans(ref, oid) {
-  var t = getLeg(ref);
-  var target = t.options.filter(function (o) { return o.id === oid; })[0];
-  target.status = target.status === "chosen" ? "option" : "chosen";
-  save();
-}
+function togglePaidT(ref, oid) { var o = getLeg(ref).options.filter(function (x) { return x.id === oid; })[0]; o.paid = !o.paid; save(); }
 
 /* ---------------- google sheets sync ---------------- */
 var SYNC = {
@@ -891,8 +953,7 @@ var SYNC = {
   token: store.get("sync-token") || SHEET_SECRET || "",
   rev: Number(store.get("sync-rev") || 0),
   auto: store.get("sync-auto") !== "0",
-  dirty: false,
-  status: "off", msg: "", pending: null, busy: false
+  dirty: false, status: "off", msg: "", pending: null
 };
 function syncOn() { return !!SYNC.url; }
 function keepRev(r) { SYNC.rev = r; store.set("sync-rev", String(r)); }
@@ -901,10 +962,9 @@ function setStatus(st, msg) {
   var p = document.getElementById("syncPill");
   if (!p) return;
   var dirty = SYNC.dirty && !SYNC.auto;
-  p.className = "pill" + (dirty ? " busy" : st === "ok" ? " ok" : st === "busy" ? " busy" : st === "err" || st === "conflict" ? " err" : "");
+  p.className = "pill" + (dirty ? " busy" : st === "ok" ? " ok" : st === "busy" ? " busy" : (st === "err" || st === "conflict") ? " err" : "");
   p.textContent = !syncOn() ? "not synced" : dirty ? "not sent yet" : (msg || (st === "ok" ? (SYNC.auto ? "synced" : "manual") : st));
 }
-
 function syncPull(silent) {
   if (!syncOn()) return;
   setStatus("busy", "loading");
@@ -918,15 +978,11 @@ function syncPull(silent) {
           store.set(KEY, JSON.stringify(state)); render();
           if (!silent) toast("Loaded the shared plan");
         }
-      } else if (!res.data) {
-        syncPush(true);
-        return;
-      }
-      setStatus("ok", "synced");
+      } else if (!res.data) { syncPush(true); return; }
+      setStatus("ok");
     })
     .catch(function (e) { setStatus("err", "offline"); if (!silent) alert("Could not reach the sheet: " + e.message); });
 }
-
 function syncPush(force) {
   if (!syncOn()) return;
   setStatus("busy", "saving");
@@ -935,11 +991,10 @@ function syncPush(force) {
     .then(function (res) {
       if (res.conflict) { setStatus("conflict", "clash"); showConflict(res); return; }
       if (!res.ok) throw new Error(res.error || "sheet said no");
-      keepRev(res.rev); SYNC.dirty = false; setStatus("ok", "synced");
+      keepRev(res.rev); SYNC.dirty = false; setStatus("ok");
     })
-    .catch(function (e) { setStatus("err", "not saved"); });
+    .catch(function () { setStatus("err", "not saved"); });
 }
-
 function queuePush() {
   if (!syncOn()) return;
   SYNC.dirty = true;
@@ -948,46 +1003,38 @@ function queuePush() {
   setStatus("busy", "saving");
   SYNC.pending = setTimeout(function () { syncPush(false); }, 1200);
 }
-
 function showConflict(res) {
   window.__conflict = res;
   openModal('<h3>You both edited this</h3>' +
-    '<p style="font-size:14.5px;color:#6E8B80">The sheet has a newer version than the one on this device' +
-    (res.updated ? ' (saved ' + esc(String(res.updated).slice(0, 16).replace("T", " ")) + ')' : "") +
-    '. Only one can win — the other is not lost, you can still download your copy first.</p>' +
-    '<div class="modal-actions"><button class="left ghost" onclick="exportData()">Download mine first</button>' +
+    '<p style="font-size:14.5px;color:#7C948B">The sheet has a newer version than this device. Only one can win — download yours first if you want to keep it.</p>' +
+    '<div class="modal-actions"><button class="left ghost" onclick="exportData()">Download mine</button>' +
     '<button onclick="takeTheirs()">Take the sheet version</button>' +
-    '<button class="primary" onclick="keepMine()">Keep mine, overwrite</button></div>');
+    '<button class="primary" onclick="keepMine()">Keep mine</button></div>');
 }
 function takeTheirs() {
   var res = window.__conflict;
-  state = res.data; keepRev(res.rev); store.set(KEY, JSON.stringify(state));
-  closeModal(); render(); setStatus("ok", "synced"); toast("Using the sheet version");
+  state = res.data; keepRev(res.rev); SYNC.dirty = false;
+  store.set(KEY, JSON.stringify(state)); closeModal(); render(); setStatus("ok");
 }
 function keepMine() { closeModal(); syncPush(true); }
-
 function syncSettings() {
   openModal('<h3>Shared sheet</h3>' +
-    '<p style="font-size:14px;color:#6E8B80;margin-top:-8px">Paste the Apps Script web app link. Same link and word on both phones and you are editing the same plan.</p>' +
-    '<div class="field"><label>Web app URL</label><input id="syUrl" placeholder="https://script.google.com/macros/s/…/exec" value="' + esc(SYNC.url) + '"></div>' +
+    '<div class="field"><label>Web app URL</label><input id="syUrl" value="' + esc(SYNC.url) + '"></div>' +
     '<div class="field"><label>Secret word</label><input id="syTok" value="' + esc(SYNC.token) + '"></div>' +
-    '<label class="paidbox"><input type="checkbox" id="syAuto"' + (SYNC.auto ? " checked" : "") + '> Send every change on its own</label>' +
+    '<label class="checkbox"><input type="checkbox" id="syAuto"' + (SYNC.auto ? " checked" : "") + '> Send every change on its own</label>' +
     '<div class="hint">Off means nothing leaves this device until you press Send. The plan still loads when you open the page.</div>' +
     '<div style="display:flex;gap:8px;margin:16px 0 4px">' +
       '<button style="flex:1" onclick="manualPull()">↓ Get theirs</button>' +
       '<button style="flex:1" onclick="manualPush()">↑ Send mine</button></div>' +
-    '<div class="hint">Version on this device: ' + SYNC.rev + (SYNC.dirty ? " · you have changes that are not sent" : "") + (SYNC.msg ? " · " + esc(SYNC.msg) : "") + '</div>' +
-    '<div class="modal-actions">' +
-      (syncOn() ? '<button class="left ghost" onclick="syncOff()">Disconnect</button>' : "") +
-      '<button onclick="closeModal()">Close</button>' +
-      '<button class="primary" onclick="saveSync(false)">Save settings</button></div>');
+    '<div class="hint">Version here: ' + SYNC.rev + (SYNC.dirty ? " · unsent changes" : "") + '</div>' +
+    '<div class="modal-actions">' + (syncOn() ? '<button class="left ghost" onclick="syncOff()">Disconnect</button>' : "") +
+    '<button onclick="closeModal()">Close</button><button class="primary" onclick="saveSync()">Save settings</button></div>');
 }
 function readSyncFields() {
   SYNC.url = val("syUrl").trim(); SYNC.token = val("syTok").trim();
   SYNC.auto = document.getElementById("syAuto").checked;
   store.set("sync-url", SYNC.url); store.set("sync-token", SYNC.token);
-  store.set("sync-auto", SYNC.auto ? "1" : "0");
-  store.set("sync-off", SYNC.url ? "0" : "1");
+  store.set("sync-auto", SYNC.auto ? "1" : "0"); store.set("sync-off", SYNC.url ? "0" : "1");
 }
 function saveSync() { readSyncFields(); closeModal(); if (syncOn()) syncPull(true); else setStatus("off"); }
 function manualPush() { readSyncFields(); closeModal(); syncPush(false); }
@@ -995,17 +1042,16 @@ function manualPull() { readSyncFields(); closeModal(); syncPull(false); }
 function syncOff() {
   SYNC.url = ""; SYNC.token = ""; keepRev(0);
   store.set("sync-url", ""); store.set("sync-token", ""); store.set("sync-off", "1");
-  closeModal(); setStatus("off"); toast("Disconnected — this device is on its own copy now");
+  closeModal(); setStatus("off");
 }
 
-/* ---------------- data in / out ---------------- */
+/* ---------------- files ---------------- */
 function exportData() {
   var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "trip-" + new Date().toISOString().slice(0, 10) + ".json";
-  a.click();
-  toast("Downloaded — send it over so you both have the same plan");
+  a.download = "eddles-trip-" + new Date().toISOString().slice(0, 10) + ".json";
+  a.click(); toast("Downloaded");
 }
 function importData() {
   var inp = document.createElement("input");
@@ -1017,26 +1063,24 @@ function importData() {
         var d = JSON.parse(e.target.result);
         if (!d.stops) throw new Error("bad file");
         state = d; save(); toast("Loaded");
-      } catch (err) { alert("That file is not a trip plan. Pick the .json you downloaded from here."); }
+      } catch (err) { alert("That is not a trip plan."); }
     };
     r.readAsText(inp.files[0]);
   };
   inp.click();
 }
 function resetAll() {
-  if (!confirm("Go back to the original booked plan? Anything you added here will be gone.")) return;
+  if (!confirm("Back to the original booked plan? Anything you added here goes.")) return;
   state = seed(); save(); toast("Back to the booked plan");
 }
 
 render();
 setStatus(syncOn() ? "busy" : "off", syncOn() ? "loading" : "");
-if (syncOn() && !SYNC.dirty) syncPull(true);
+if (syncOn()) syncPull(true);
 window.addEventListener("focus", function () {
   if (syncOn() && SYNC.auto && !SYNC.dirty && !veil.classList.contains("on")) syncPull(true);
 });
-window.addEventListener("beforeunload", function (e) {
-  if (SYNC.dirty && !SYNC.auto) { e.preventDefault(); e.returnValue = ""; }
-});
+window.addEventListener("beforeunload", function (e) { if (SYNC.dirty && !SYNC.auto) { e.preventDefault(); e.returnValue = ""; } });
 </script>
 </body>
 </html>
